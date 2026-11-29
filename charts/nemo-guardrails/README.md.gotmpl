@@ -244,7 +244,7 @@ Rails such as PII detection with Presidio or LangChain providers (Anthropic, Ver
 
 **Why does a request return `No guardrails config_id provided and server has no default configuration`?** That happens with servers started without `--default-config-id`; this chart always sets it (`defaultConfigId`).
 
-**Can I use a path prefix such as `/guardrails`?** Use path rewriting in your Ingress. The server's own `--prefix` (in `extraArgs`) works with this chart's sub-folder layout, but fails with a single top-level configuration (NeMo Guardrails 0.24.1).
+**Can I use a path prefix such as `/guardrails`?** Use path rewriting in your Ingress. The server's own `--prefix` (in `extraArgs`) works with this chart's sub-folder layout, but fails with a single top-level configuration (tested with NeMo Guardrails 0.24.1 and 0.25.0).
 
 **Which LLM should do the checks?** A capable one: in our test, a 1.5B-parameter model let a prompt injection through. NVIDIA's NemoGuard models are made for these checks.
 
