@@ -2,7 +2,7 @@ apiVersion: v2
 name: saleor
 description: Saleor, the headless GraphQL commerce platform (API, Celery worker and beat, dashboard). Community chart by upstreamyard, not an official Saleor chart.
 type: application
-version: 0.1.14
+version: 0.1.15
 appVersion: "3.23.50"
 kubeVersion: ">=1.25.0-0"
 home: https://github.com/upstreamyard/helm-charts
@@ -39,4 +39,4 @@ annotations:
     url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
   artifacthub.io/changes: |
     - kind: changed
-      description: Update saleor-dashboard to 3.23.46
+      description: Make the contact block more visible in the README

@@ -1,6 +1,6 @@
 # Conductor Helm chart
 
-![Version: 0.1.7](https://img.shields.io/badge/Version-0.1.7-informational?style=flat-square) ![AppVersion: 3.34.5](https://img.shields.io/badge/AppVersion-3.34.5-informational?style=flat-square)
+![Version: 0.1.8](https://img.shields.io/badge/Version-0.1.8-informational?style=flat-square) ![AppVersion: 3.34.5](https://img.shields.io/badge/AppVersion-3.34.5-informational?style=flat-square)
 
 [![Running Conductor in production? Email an engineer](https://img.shields.io/badge/Running_Conductor_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=Conductor%20Helm%20chart%3A%20&body=What%20we%20run%20Conductor%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
 

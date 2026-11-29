@@ -2,7 +2,7 @@ apiVersion: v2
 name: postal
 description: Postal, the open-source mail delivery platform for sending and receiving email (web interface and API, SMTP server, workers). Community chart by upstreamyard, not an official Postal chart.
 type: application
-version: 0.1.6
+version: 0.1.7
 appVersion: "3.5.0"
 kubeVersion: ">=1.25.0-0"
 home: https://github.com/upstreamyard/helm-charts
@@ -34,4 +34,4 @@ annotations:
     url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
   artifacthub.io/changes: |
     - kind: changed
-      description: Update postal to 3.5.0
+      description: Make the contact block more visible in the README
