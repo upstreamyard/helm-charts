@@ -2,7 +2,9 @@
 
 {{ template "chart.versionBadge" . }}{{ template "chart.appVersionBadge" . }}
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running Cube in production? Email an engineer](https://img.shields.io/badge/Running_Cube_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=Cube%20Helm%20chart%3A%20&body=What%20we%20run%20Cube%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Cube%20Helm%20chart%3A%20)**
 
 Helm chart for [Cube](https://github.com/cube-js/cube), the open-source semantic layer and data API for BI and AI. It runs Cube's production setup on Kubernetes with Cube's official images [`cubejs/cube`](https://hub.docker.com/r/cubejs/cube) and [`cubejs/cubestore`](https://hub.docker.com/r/cubejs/cubestore): API pods, a refresh worker, and a Cube Store cluster (router and workers) for pre-aggregations.
 
@@ -117,5 +119,23 @@ extraVolumeMounts:
 - **S3-compatible storage needs a sub-path.** With `cubestore.storage.type: minio` and no `subPath`, Cube Store 1.8 can't find its own uploads ("can't be listed after upload"), so pre-aggregations never build. The chart therefore sets `subPath: cubestore` and rejects an empty value. Tested with RustFS; MinIO itself no longer publishes images.
 - **Router restart in the first minutes.** Until the router has written its first metadata snapshot (5 minutes after a new installation), a router restart starts with empty metadata, and the refresh worker rebuilds all pre-aggregations.
 - **`helm test`** calls `/cubejs-api/v1/meta`; it fails if your `cube.js` sets a different `basePath`.
+
+## Support
+
+### Talk to the people who build this chart
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Cube%20Helm%20chart%3A%20&body=What%20we%20run%20Cube%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this chart read and answer it.
+
+You can write to us about:
+
+- **setup:** values, connecting Cube to your other services, production settings;
+- **problems:** a failing upgrade, pods that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the images.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
+
+Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm-charts/issues).
 
 {{ template "chart.valuesSection" . }}

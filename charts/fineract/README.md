@@ -1,8 +1,10 @@
 # Fineract Helm chart: Apache Fineract core banking on Kubernetes
 
-![Version: 0.1.1](https://img.shields.io/badge/Version-0.1.1-informational?style=flat-square) ![AppVersion: 1.16.1](https://img.shields.io/badge/AppVersion-1.16.1-informational?style=flat-square)
+![Version: 0.1.2](https://img.shields.io/badge/Version-0.1.2-informational?style=flat-square) ![AppVersion: 1.16.1](https://img.shields.io/badge/AppVersion-1.16.1-informational?style=flat-square)
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running Fineract in production? Email an engineer](https://img.shields.io/badge/Running_Fineract_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=Fineract%20Helm%20chart%3A%20&body=What%20we%20run%20Fineract%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Fineract%20Helm%20chart%3A%20)**
 
 Helm chart for **[Apache Fineract](https://github.com/apache/fineract)**, the open-source core banking platform for loans, savings, clients and accounting, used by banks, microfinance institutions and fintechs (Mifos). It runs **database migrations in a Job** before every install and upgrade, scales with Fineract's **write, read and batch instances** so that **scheduled jobs run exactly once**, and replaces the default `mifos`/`password` login with a **generated admin password**. TLS comes from a per-pod certificate, your own Secret or **cert-manager with reload on renewal**. It supports **PostgreSQL and MariaDB**, Prometheus metrics with a ServiceMonitor, and `helm test`. It runs **Fineract 1.16.1** through the [`upstreamyard/fineract`](https://github.com/upstreamyard/fineract) image, which is built from the signed Apache release.
 
@@ -282,6 +284,24 @@ metrics:
 **How do I monitor Fineract with Prometheus?** `metrics.serviceMonitor.enabled=true`, or scrape `/fineract-provider/actuator/prometheus` on port 8443 (HTTPS) or 8080.
 
 **Does it support MySQL?** Not in this chart. Fineract supports MySQL, but the driver isn't included in the image for licence reasons; use PostgreSQL or MariaDB.
+
+## Support
+
+### Talk to the people who build this chart
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Fineract%20Helm%20chart%3A%20&body=What%20we%20run%20Fineract%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this chart read and answer it.
+
+You can write to us about:
+
+- **setup:** values, connecting Fineract to your other services, production settings;
+- **problems:** a failing upgrade, pods that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the images.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
+
+Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm-charts/issues).
 
 ## Values
 

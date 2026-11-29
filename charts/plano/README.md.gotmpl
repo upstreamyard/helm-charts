@@ -2,7 +2,9 @@
 
 {{ template "chart.versionBadge" . }}{{ template "chart.appVersionBadge" . }}
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running Plano in production? Email an engineer](https://img.shields.io/badge/Running_Plano_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=Plano%20Helm%20chart%3A%20&body=What%20we%20run%20Plano%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Plano%20Helm%20chart%3A%20)**
 
 Helm chart for **[Plano](https://github.com/katanemo/plano)** (formerly archgw), the AI gateway and LLM proxy built on Envoy. Plano gives your apps and agents **one OpenAI-compatible API** for OpenAI, Anthropic, Gemini, Amazon Bedrock, Azure OpenAI, Ollama and other providers, with model routing, model aliases, guardrails and agent orchestration. The chart runs Plano's **official image** `katanemo/plano` and fixes what makes it hard to run in production: it starts **without internet access**, runs **as non-root on a read-only filesystem** (Pod Security `restricted`), keeps the **provider API keys out of Envoy's admin API**, finishes running LLM streams during **rolling upgrades**, and scales out with **PostgreSQL conversation state** (table created for you) and a **Redis session cache**. It also ships **Prometheus metrics**, a **NetworkPolicy**, HPA, PodDisruptionBudget and a `helm test` that sends a real chat completion.
 
@@ -244,5 +246,23 @@ These are in Plano 0.4.37, not in the chart.
 - **Model affinity with Redis** was tested only up to the connection (both pods connected), not with Plano's router model, which runs outside the cluster.
 - Plano's Envoy configuration contains a cluster for the host `mistral_7b_instruct`, which never resolves. It causes failed DNS lookups every few seconds but no errors.
 - `logLevel` sets the level of brightstaff and Envoy's WASM filters; Envoy's own messages stay at `info`.
+
+## Support
+
+### Talk to the people who build this chart
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Plano%20Helm%20chart%3A%20&body=What%20we%20run%20Plano%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this chart read and answer it.
+
+You can write to us about:
+
+- **setup:** values, connecting Plano to your other services, production settings;
+- **problems:** a failing upgrade, pods that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the images.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
+
+Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm-charts/issues).
 
 {{ template "chart.valuesSection" . }}

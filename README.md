@@ -2,7 +2,9 @@
 
 # upstreamyard Helm charts
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running our charts in production? Email an engineer](https://img.shields.io/badge/Running_our_charts_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=upstreamyard%20Helm%20charts%3A%20)
+
+**Questions about these charts?** We build and test them, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=upstreamyard%20Helm%20charts%3A%20)**
 
 Helm charts maintained by [upstreamyard](https://github.com/upstreamyard), for our own container images and for projects' official images.
 
@@ -61,4 +63,4 @@ cosign verify ghcr.io/upstreamyard/charts/aegra:<chart-version> \
 
 ## Contributing
 
-Open a PR against `main`. Bump the chart `version` for every chart change, and regenerate the chart README with [helm-docs](https://github.com/norwoodj/helm-docs): `helm-docs --chart-search-root charts`.
+Open a PR against `main`. Bump the chart `version` for every chart change, and regenerate the chart README with [helm-docs](https://github.com/norwoodj/helm-docs): `helm-docs --chart-search-root charts`. `scripts/bump-changed-charts.sh "<what changed>"` does both for every chart you changed. To check before each push, run `git config core.hooksPath scripts/git-hooks` once.

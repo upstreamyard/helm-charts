@@ -1,8 +1,10 @@
 # Aegra Helm chart
 
-![Version: 0.1.10](https://img.shields.io/badge/Version-0.1.10-informational?style=flat-square) ![AppVersion: 0.13.0](https://img.shields.io/badge/AppVersion-0.13.0-informational?style=flat-square)
+![Version: 0.1.11](https://img.shields.io/badge/Version-0.1.11-informational?style=flat-square) ![AppVersion: 0.13.0](https://img.shields.io/badge/AppVersion-0.13.0-informational?style=flat-square)
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running Aegra in production? Email an engineer](https://img.shields.io/badge/Running_Aegra_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=Aegra%20Helm%20chart%3A%20&body=What%20we%20run%20Aegra%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Aegra%20Helm%20chart%3A%20)**
 
 Helm chart for [Aegra](https://github.com/aegra/aegra), the open-source, self-hosted alternative to LangGraph Platform. It uses the [`upstreamyard/aegra`](https://github.com/upstreamyard/aegra) image.
 
@@ -93,6 +95,24 @@ extraEnvFrom:
 ## Known issue: first install with several replicas
 
 On the very first install against an empty database, all pods create LangGraph's internal tables at the same moment, and one may fail and get restarted by the startup probe (about 1–2 minutes). It recovers on its own, and later upgrades are not affected. To avoid it, do the first install with `replicaCount: 1` and scale up afterwards.
+
+## Support
+
+### Talk to the people who build this chart
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Aegra%20Helm%20chart%3A%20&body=What%20we%20run%20Aegra%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this chart read and answer it.
+
+You can write to us about:
+
+- **setup:** values, connecting Aegra to your other services, production settings;
+- **problems:** a failing upgrade, pods that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the images.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
+
+Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm-charts/issues).
 
 ## Values
 

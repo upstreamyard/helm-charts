@@ -2,7 +2,9 @@
 
 {{ template "chart.versionBadge" . }}{{ template "chart.appVersionBadge" . }}
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running ShardingSphere-Proxy in production? Email an engineer](https://img.shields.io/badge/Running_ShardingSphere--Proxy_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=ShardingSphere-Proxy%20Helm%20chart%3A%20&body=What%20we%20run%20ShardingSphere-Proxy%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=ShardingSphere-Proxy%20Helm%20chart%3A%20)**
 
 Helm chart for [Apache ShardingSphere-Proxy](https://github.com/apache/shardingsphere), the database proxy that adds sharding, read/write splitting, encryption and masking in front of MySQL and PostgreSQL. Applications connect to it like to a normal MySQL or PostgreSQL server. It uses the image [`upstreamyard/shardingsphere-proxy`](https://github.com/upstreamyard/shardingsphere-proxy), which includes the MySQL JDBC driver.
 
@@ -182,5 +184,23 @@ Keep the values file out of version control, or use `existingSecret`: it contain
 
 - **ShardingSphere 5.5.3** ships optional plugins without the libraries they need (Hive, Seata AT transactions, Narayana XA). The image removes them, so these features are not available. XA transactions with Atomikos work (below).
 - `jdbc:mariadb://` URLs make ShardingSphere 5.5.3 fail at startup; use `jdbc:mysql://` for MariaDB servers.
+
+## Support
+
+### Talk to the people who build this chart
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=ShardingSphere-Proxy%20Helm%20chart%3A%20&body=What%20we%20run%20ShardingSphere-Proxy%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this chart read and answer it.
+
+You can write to us about:
+
+- **setup:** values, connecting ShardingSphere-Proxy to your other services, production settings;
+- **problems:** a failing upgrade, pods that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the images.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
+
+Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm-charts/issues).
 
 {{ template "chart.valuesSection" . }}

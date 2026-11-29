@@ -1,8 +1,10 @@
 # Postal Helm chart
 
-![Version: 0.1.6](https://img.shields.io/badge/Version-0.1.6-informational?style=flat-square) ![AppVersion: 3.5.0](https://img.shields.io/badge/AppVersion-3.5.0-informational?style=flat-square)
+![Version: 0.1.7](https://img.shields.io/badge/Version-0.1.7-informational?style=flat-square) ![AppVersion: 3.5.0](https://img.shields.io/badge/AppVersion-3.5.0-informational?style=flat-square)
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running Postal in production? Email an engineer](https://img.shields.io/badge/Running_Postal_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=Postal%20Helm%20chart%3A%20&body=What%20we%20run%20Postal%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Postal%20Helm%20chart%3A%20)**
 
 Helm chart for [Postal](https://github.com/postalserver/postal), the open-source mail delivery platform for sending and receiving email: an alternative to Sendgrid, Mailgun or Postmark that you run yourself. It runs the web interface and HTTP API, the SMTP server and the workers, using Postal's official image `ghcr.io/postalserver/postal`.
 
@@ -176,6 +178,24 @@ metrics:
 
 - **The official image is amd64 only.** Pods scheduled on arm64 nodes fail with `exec format error`.
 - **Postal's own `postal <command>` wrapper doesn't pass on SIGTERM** (see [What the chart does](#what-the-chart-does)). The chart works around it; if you override the container args, keep Ruby as the main process.
+
+## Support
+
+### Talk to the people who build this chart
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Postal%20Helm%20chart%3A%20&body=What%20we%20run%20Postal%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this chart read and answer it.
+
+You can write to us about:
+
+- **setup:** values, connecting Postal to your other services, production settings;
+- **problems:** a failing upgrade, pods that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the images.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
+
+Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm-charts/issues).
 
 ## Values
 

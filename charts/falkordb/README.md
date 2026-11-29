@@ -1,8 +1,10 @@
 # FalkorDB Helm chart: FalkorDB graph database on Kubernetes
 
-![Version: 0.1.8](https://img.shields.io/badge/Version-0.1.8-informational?style=flat-square) ![AppVersion: 6.2.1](https://img.shields.io/badge/AppVersion-6.2.1-informational?style=flat-square)
+![Version: 0.1.9](https://img.shields.io/badge/Version-0.1.9-informational?style=flat-square) ![AppVersion: 6.2.1](https://img.shields.io/badge/AppVersion-6.2.1-informational?style=flat-square)
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running FalkorDB in production? Email an engineer](https://img.shields.io/badge/Running_FalkorDB_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=FalkorDB%20Helm%20chart%3A%20&body=What%20we%20run%20FalkorDB%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=FalkorDB%20Helm%20chart%3A%20)**
 
 Helm chart for **[FalkorDB](https://github.com/FalkorDB/FalkorDB)**, the low-latency graph database for knowledge graphs, GraphRAG and AI agent memory, queried with openCypher. It runs a single instance or a **highly available primary with replicas and Redis Sentinel**, which promotes a replica automatically when the primary fails. A **password is required by default**, graphs are kept with AOF and RDB persistence, and Prometheus metrics, a ServiceMonitor and `helm test` are included. It uses FalkorDB's official `falkordb/falkordb-server` image (FalkorDB **6.0**), runs it as non-root on a read-only root filesystem, and replaces the Bitnami Redis chart workaround for running FalkorDB on Kubernetes.
 
@@ -230,6 +232,24 @@ Size the memory limit for the graphs plus headroom: snapshots and AOF rewrites f
 **How many queries run in parallel?** `THREAD_COUNT`, which defaults to the CPU limit, or to all of the node's cores without one (16 threads on a 16-core node in our test). Set it in `config` when pods share large nodes.
 
 **Why does a pod log `this pod's volume is empty. Waiting for a pod with data to be promoted`?** The pod lost its data while it was the primary (or while all pods were down). Starting it as primary would make the replicas copy its empty dataset, so it waits until Sentinel promotes a pod that has the data (after `sentinel.downAfterMilliseconds`), then copies the data from it.
+
+## Support
+
+### Talk to the people who build this chart
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=FalkorDB%20Helm%20chart%3A%20&body=What%20we%20run%20FalkorDB%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this chart read and answer it.
+
+You can write to us about:
+
+- **setup:** values, connecting FalkorDB to your other services, production settings;
+- **problems:** a failing upgrade, pods that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the images.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
+
+Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm-charts/issues).
 
 ## Values
 

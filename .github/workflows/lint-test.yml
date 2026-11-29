@@ -29,6 +29,23 @@ jobs:
           changed=$(ct list-changed --config ct.yaml)
           echo "$changed"
           if [ -n "$changed" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          # Docs-only changes (README.md, README.md.gotmpl, and version and artifacthub.io/changes
+          # in Chart.yaml) are linted but not installed, so a README edit across many charts
+          # doesn't start every chart's test services at once.
+          base=$(git merge-base origin/main HEAD)
+          strip='del(.version) | del(.annotations."artifacthub.io/changes")'
+          install=()
+          for chart in $changed; do
+            other=$(git diff --name-only "$base" -- "$chart" |
+              grep -v -x -E "$chart/(README\.md|README\.md\.gotmpl|Chart\.yaml)" || true)
+            if [ -z "$other" ] && git cat-file -e "$base:$chart/Chart.yaml" 2>/dev/null &&
+              [ "$(git show "$base:$chart/Chart.yaml" | yq "$strip" -)" = "$(yq "$strip" "$chart/Chart.yaml")" ]; then
+              echo "$chart: docs-only change, not installed"
+            else
+              install+=("$chart")
+            fi
+          done
+          echo "install=$(IFS=,; echo "${install[*]}")" >> "$GITHUB_OUTPUT"
 
       - name: Chart READMEs are up to date (helm-docs)
         run: |
@@ -41,15 +58,17 @@ jobs:
         run: ct lint --config ct.yaml
 
       - name: Create kind cluster
-        if: steps.changed.outputs.changed == 'true'
+        if: steps.changed.outputs.install != ''
         uses: helm/kind-action@v1
 
-      # Shared PostgreSQL and Redis, plus .github/ci/deps/<chart>.yaml for each changed chart.
+      # Shared PostgreSQL and Redis, plus .github/ci/deps/<chart>.yaml for each chart to install.
       - name: Deploy test dependencies
-        if: steps.changed.outputs.changed == 'true'
+        if: steps.changed.outputs.install != ''
+        env:
+          INSTALL: ${{ steps.changed.outputs.install }}
         run: |
           kubectl apply -f .github/ci/deps/shared.yaml
-          for chart in $(ct list-changed --config ct.yaml); do
+          for chart in ${INSTALL//,/ }; do
             deps=".github/ci/deps/${chart#charts/}.yaml"
             if [ -f "$deps" ]; then kubectl apply -f "$deps"; fi
           done
@@ -58,8 +77,10 @@ jobs:
             kubectl -n deps wait job --all --for=condition=Complete --timeout=300s
           fi
 
-      # Installs each changed chart once per ci/*-values.yaml file, waits until it is
-      # ready (incl. the migration hook) and runs `helm test`.
+      # Installs each changed chart (except docs-only changes) once per ci/*-values.yaml file,
+      # waits until it is ready (incl. the migration hook) and runs `helm test`.
       - name: Install and test
-        if: steps.changed.outputs.changed == 'true'
-        run: ct install --config ct.yaml
+        if: steps.changed.outputs.install != ''
+        env:
+          INSTALL: ${{ steps.changed.outputs.install }}
+        run: ct install --config ct.yaml --charts "$INSTALL"

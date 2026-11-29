@@ -1,8 +1,10 @@
 # Docling Serve Helm chart: the Docling document conversion API on Kubernetes
 
-![Version: 0.1.9](https://img.shields.io/badge/Version-0.1.9-informational?style=flat-square) ![AppVersion: 1.40.0](https://img.shields.io/badge/AppVersion-1.40.0-informational?style=flat-square)
+![Version: 0.1.10](https://img.shields.io/badge/Version-0.1.10-informational?style=flat-square) ![AppVersion: 1.40.0](https://img.shields.io/badge/AppVersion-1.40.0-informational?style=flat-square)
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running Docling Serve in production? Email an engineer](https://img.shields.io/badge/Running_Docling_Serve_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=Docling%20Serve%20Helm%20chart%3A%20&body=What%20we%20run%20Docling%20Serve%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Docling%20Serve%20Helm%20chart%3A%20)**
 
 Helm chart for **[Docling Serve](https://github.com/docling-project/docling-serve)**, the API server of [Docling](https://github.com/docling-project/docling). It converts PDF, DOCX, PPTX, XLSX, HTML and images into Markdown, JSON or HTML, with layout analysis, table structure and OCR, for RAG and document AI pipelines. It runs a **single API server**, or **scalable API servers plus RQ workers** with a job queue in Redis, and **KEDA autoscaling on the queue length** down to zero workers. An **API key is required by default** (generated), and the pods run non-root with a read-only root filesystem. It works with Docling Serve's official **CPU and CUDA images**, and includes Prometheus metrics, a ServiceMonitor and a `helm test` that converts a real PDF.
 
@@ -266,6 +268,24 @@ metrics:
 **Which endpoints work without the API key?** `/health`, `/livez`, `/readyz`, `/metrics`, `/version`, `/v1/capabilities` and the API docs (`/docs`, `/openapi.json`). Turn off the docs with `DOCLING_SERVE_ENABLE_API_DOCS=false` and the version with `DOCLING_SERVE_SHOW_VERSION_INFO=false` if they must not be public.
 
 **Why does a conversion fail with "Model not found in artifacts_path"?** The option needs a model that isn't in the image. Add it to `models.download` (see [Extra models](#extra-models)).
+
+## Support
+
+### Talk to the people who build this chart
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Docling%20Serve%20Helm%20chart%3A%20&body=What%20we%20run%20Docling%20Serve%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this chart read and answer it.
+
+You can write to us about:
+
+- **setup:** values, connecting Docling Serve to your other services, production settings;
+- **problems:** a failing upgrade, pods that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the images.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
+
+Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm-charts/issues).
 
 ## Values
 

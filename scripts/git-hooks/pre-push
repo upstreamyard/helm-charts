@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Stops a push when a changed chart still has the version from main (CI's ct lint would fail).
+# Enable once per clone: git config core.hooksPath scripts/git-hooks
+set -euo pipefail
+
+root=$(git rev-parse --show-toplevel)
+git fetch -q origin main || true
+status=0
+while read -r local_ref local_sha remote_ref _; do
+  case $remote_ref in refs/heads/main | refs/heads/gh-pages) continue ;; refs/heads/*) ;; *) continue ;; esac
+  [ "$local_sha" = 0000000000000000000000000000000000000000 ] && continue # branch deletion
+  "$root/scripts/bump-changed-charts.sh" --check "$local_sha" || status=1
+done
+exit $status

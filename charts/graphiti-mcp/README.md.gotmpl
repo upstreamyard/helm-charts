@@ -2,7 +2,9 @@
 
 {{ template "chart.versionBadge" . }}{{ template "chart.appVersionBadge" . }}
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running Graphiti in production? Email an engineer](https://img.shields.io/badge/Running_Graphiti_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=Graphiti%20Helm%20chart%3A%20&body=What%20we%20run%20Graphiti%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Graphiti%20Helm%20chart%3A%20)**
 
 Helm chart for the **[Graphiti](https://github.com/getzep/graphiti) MCP server**, Zep's open-source **temporal knowledge graph memory for AI agents**. Agents in Claude Code, Claude Desktop, Cursor or any other **Model Context Protocol (MCP)** client store conversations and facts as episodes and search them later as entities and relationships (GraphRAG, long-term agent memory). The chart runs the server over **streamable HTTP** on Zep's **official image** `zepai/knowledge-graph-mcp` ({{ .AppVersion }}), with **FalkorDB or Neo4j** as the graph database and **OpenAI, Azure OpenAI, Anthropic, Gemini, Groq or any OpenAI-compatible LLM** (vLLM, Ollama, LiteLLM). API keys and passwords live in Secrets, the server runs as non-root on a read-only filesystem, a **NetworkPolicy** limits who can reach it, **Ingress or Gateway API** expose it, upgrades keep queued episodes, and `helm test` checks the MCP session and the database.
 
@@ -341,5 +343,23 @@ resources:
 - No authentication; see [Access control](#access-control).
 - Graphiti 1.1.4 was released without an image. The chart skips releases until their image is published.
 - Tested on amd64 only. The image is also published for arm64.
+
+## Support
+
+### Talk to the people who build this chart
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Graphiti%20Helm%20chart%3A%20&body=What%20we%20run%20Graphiti%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this chart read and answer it.
+
+You can write to us about:
+
+- **setup:** values, connecting Graphiti to your other services, production settings;
+- **problems:** a failing upgrade, pods that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the images.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
+
+Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm-charts/issues).
 
 {{ template "chart.valuesSection" . }}

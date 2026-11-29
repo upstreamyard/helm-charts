@@ -1,8 +1,10 @@
 # NeMo Guardrails Helm chart: NVIDIA NeMo Guardrails on Kubernetes
 
-![Version: 0.1.6](https://img.shields.io/badge/Version-0.1.6-informational?style=flat-square) ![AppVersion: 0.25.0](https://img.shields.io/badge/AppVersion-0.25.0-informational?style=flat-square)
+![Version: 0.1.7](https://img.shields.io/badge/Version-0.1.7-informational?style=flat-square) ![AppVersion: 0.25.0](https://img.shields.io/badge/AppVersion-0.25.0-informational?style=flat-square)
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running NeMo Guardrails in production? Email an engineer](https://img.shields.io/badge/Running_NeMo_Guardrails_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=NeMo%20Guardrails%20Helm%20chart%3A%20&body=What%20we%20run%20NeMo%20Guardrails%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=NeMo%20Guardrails%20Helm%20chart%3A%20)**
 
 Helm chart for **[NVIDIA NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails)**, the open-source toolkit for **LLM guardrails**: input and output rails against jailbreaks, prompt injection and unsafe content, dialog rails, PII masking and fact checking, in front of OpenAI, NVIDIA NIM, Azure OpenAI, vLLM, Ollama or any OpenAI-compatible model. It runs the NeMo Guardrails server as an **OpenAI-compatible API**, so applications only change their `base_url`. Your guardrails configurations come from values or ConfigMaps, and each one is **checked before a rollout**, so a broken config never reaches running pods. It runs **several replicas** with zero failed requests in rolling updates (tested), and adds autoscaling, a NetworkPolicy and **OpenTelemetry** export. Secure by default: non-root, read-only root filesystem, prompts kept out of logs, Chat UI off. It uses the [`upstreamyard/nemo-guardrails`](https://github.com/upstreamyard/nemo-guardrails) image, NeMo Guardrails 0.25.0.
 
@@ -247,6 +249,24 @@ Rails such as PII detection with Presidio or LangChain providers (Anthropic, Ver
 **Can I use a path prefix such as `/guardrails`?** Use path rewriting in your Ingress. The server's own `--prefix` (in `extraArgs`) works with this chart's sub-folder layout, but fails with a single top-level configuration (tested with NeMo Guardrails 0.24.1 and 0.25.0).
 
 **Which LLM should do the checks?** A capable one: in our test, a 1.5B-parameter model let a prompt injection through. NVIDIA's NemoGuard models are made for these checks.
+
+## Support
+
+### Talk to the people who build this chart
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=NeMo%20Guardrails%20Helm%20chart%3A%20&body=What%20we%20run%20NeMo%20Guardrails%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this chart read and answer it.
+
+You can write to us about:
+
+- **setup:** values, connecting NeMo Guardrails to your other services, production settings;
+- **problems:** a failing upgrade, pods that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the images.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
+
+Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm-charts/issues).
 
 ## Values
 
