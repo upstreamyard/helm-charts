@@ -2,7 +2,9 @@
 
 ![Version: 0.1.4](https://img.shields.io/badge/Version-0.1.4-informational?style=flat-square) ![AppVersion: 2.17.0](https://img.shields.io/badge/AppVersion-2.17.0-informational?style=flat-square)
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running Kvrocks in production? Email an engineer](https://img.shields.io/badge/Running_Kvrocks_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=Kvrocks%20Helm%20chart%3A%20&body=What%20we%20run%20Kvrocks%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Kvrocks%20Helm%20chart%3A%20)**
 
 Helm chart for **[Apache Kvrocks](https://github.com/apache/kvrocks)**, the Redis-compatible key-value database that stores data on disk in RocksDB instead of in RAM. It runs a single instance or a **highly available master/replica cluster with automatic Redis Sentinel failover**, plus an HAProxy endpoint that always points at the current master, so apps that only take one Redis URL survive a failover too. Password auth is on by default, memory settings fit the pod's limit, and Prometheus metrics (including RocksDB compaction), a ServiceMonitor and `helm test` are included. It uses the **official `apache/kvrocks` image** (Kvrocks 2.17.0) and tracks every Kvrocks release.
 
@@ -271,6 +273,24 @@ metrics:
 **Why is my Kvrocks pod OOMKilled?** Usually the RocksDB block cache is larger than the memory limit, e.g. after setting `rocksdb.block_cache_size` to Kvrocks' default 4096 in a 1Gi pod. Keep `kvrocks.blockCacheSize` at about a quarter to half of `resources.limits.memory`.
 
 **Does the chart support Kvrocks cluster mode?** Not yet. It runs one master with replicas; scale data size with disk, which Kvrocks handles far beyond RAM.
+
+## Support
+
+### Talk to the people who build this chart
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Kvrocks%20Helm%20chart%3A%20&body=What%20we%20run%20Kvrocks%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this chart read and answer it.
+
+You can write to us about:
+
+- **setup:** values, connecting Kvrocks to your other services, production settings;
+- **problems:** a failing upgrade, pods that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the images.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
+
+Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm-charts/issues).
 
 ## Values
 

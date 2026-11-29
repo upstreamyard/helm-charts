@@ -2,7 +2,9 @@
 
 {{ template "chart.versionBadge" . }}{{ template "chart.appVersionBadge" . }}
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running Electric in production? Email an engineer](https://img.shields.io/badge/Running_Electric_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=Electric%20Helm%20chart%3A%20&body=What%20we%20run%20Electric%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Electric%20Helm%20chart%3A%20)**
 
 Helm chart for the [Electric](https://github.com/electric-sql/electric) sync engine. Electric reads changes from PostgreSQL through logical replication and syncs subsets of your tables ("shapes") to web and mobile apps over HTTP, so each client keeps a live local copy. It uses Electric's official image [`electricsql/electric`](https://hub.docker.com/r/electricsql/electric).
 
@@ -102,5 +104,23 @@ metrics:
 - **Replication stream ID:** only lower-case letters, digits and underscores. Electric 1.8.1 refuses to start with a hyphen (`Invalid unquoted identifier contains special characters`), although Electric's upgrading guide uses `deploy-blue` as an example. The chart's schema rejects such IDs.
 - **WAL growth:** while Electric is stopped, its replication slot keeps PostgreSQL from removing WAL. Don't leave a release scaled down or broken for long, and drop the slot when you uninstall Electric for good.
 - At startup the log shows `Failed open sctp dynamic library: libsctp.so.1`. It's harmless: the image doesn't ship an optional library the Erlang runtime looks for.
+
+## Support
+
+### Talk to the people who build this chart
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Electric%20Helm%20chart%3A%20&body=What%20we%20run%20Electric%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this chart read and answer it.
+
+You can write to us about:
+
+- **setup:** values, connecting Electric to your other services, production settings;
+- **problems:** a failing upgrade, pods that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the images.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
+
+Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm-charts/issues).
 
 {{ template "chart.valuesSection" . }}

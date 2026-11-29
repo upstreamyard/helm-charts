@@ -2,7 +2,9 @@
 
 ![Version: 0.1.5](https://img.shields.io/badge/Version-0.1.5-informational?style=flat-square) ![AppVersion: 5.0.1](https://img.shields.io/badge/AppVersion-5.0.1-informational?style=flat-square)
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running LocalAI in production? Email an engineer](https://img.shields.io/badge/Running_LocalAI_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=LocalAI%20Helm%20chart%3A%20&body=What%20we%20run%20LocalAI%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=LocalAI%20Helm%20chart%3A%20)**
 
 Helm chart for **[LocalAI](https://github.com/mudler/LocalAI)**, the self-hosted, OpenAI-compatible API for LLMs, embeddings, reranking, image generation, speech-to-text, text-to-speech and agents: an open-source alternative to the OpenAI API and Ollama that runs GGUF models with llama.cpp and many other backends on **CPU or GPU** (NVIDIA CUDA 12 and 13, AMD ROCm, Intel, Vulkan, NVIDIA Jetson). It runs a **single server**, or LocalAI's **distributed mode**: stateless API frontends that place models on **GPU worker pods**, coordinated through PostgreSQL and NATS, with failover between workers and several frontends for high availability. It is **secure by default**: a generated API key, user accounts with an **admin account the chart creates on install**, invite-only registration, workers reachable only from the frontends, non-root pods with a read-only root filesystem that pass the `restricted` Pod Security level. Models install declaratively (gallery names, Hugging Face, Ollama and OCI references, or model YAML), and the chart includes Prometheus metrics, a ServiceMonitor and a `helm test` that runs a real chat completion.
 
@@ -355,6 +357,24 @@ Found in LocalAI 5.0.1 while testing this chart:
 **Why does a request fail with `503` and `"code": "model_loading"`?** In distributed mode the model is still being installed or copied to a worker; retry after `Retry-After`. If the message says `the load owner stopped renewing its lease`, see [Known issues](#known-issues).
 
 **Why does LocalAI fail with `refusing to start: API bound to public address`?** LocalAI refuses to listen on a public IP without authentication. Keep `apiKey.enabled: true` (the default), or turn on user accounts.
+
+## Support
+
+### Talk to the people who build this chart
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=LocalAI%20Helm%20chart%3A%20&body=What%20we%20run%20LocalAI%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this chart read and answer it.
+
+You can write to us about:
+
+- **setup:** values, connecting LocalAI to your other services, production settings;
+- **problems:** a failing upgrade, pods that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the images.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
+
+Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm-charts/issues).
 
 ## Values
 

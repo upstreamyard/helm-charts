@@ -2,7 +2,9 @@
 
 {{ template "chart.versionBadge" . }}{{ template "chart.appVersionBadge" . }}
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running KrakenD in production? Email an engineer](https://img.shields.io/badge/Running_KrakenD_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=KrakenD%20Helm%20chart%3A%20&body=What%20we%20run%20KrakenD%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=KrakenD%20Helm%20chart%3A%20)**
 
 Helm chart for **[KrakenD](https://github.com/krakend/krakend-ce) 3**, the stateless, high-performance open-source **API gateway** for API management, backend for frontend (BFF), aggregation, rate limiting and JWT validation. The chart runs KrakenD's **official image** `krakend` with configuration `"version": 4` and adds what a production gateway needs: **flexible configuration** (Go templates, settings files and secrets from environment variables), a **config lint before every rollout** that catches the misspelled keys KrakenD silently ignores, **zero-downtime rolling upgrades** (0 failed requests, tested), **Prometheus metrics** from one value, **TLS**, HPA, PodDisruptionBudget, NetworkPolicy, Ingress and **Gateway API HTTPRoute**. It runs **non-root on a read-only filesystem** (Pod Security `restricted`) and turns off KrakenD's usage reporting, so the gateway makes no outbound calls of its own.
 
@@ -327,5 +329,23 @@ These are in KrakenD 3.0.5, not in the chart.
 - **Partials are not rendered.** `include` inserts a partial as-is, so `env` and other template calls inside a partial stay literal text (this matches KrakenD's documentation). Put them in `template` or in a sub-template under `templates`.
 - KrakenD's documentation says `KRAKEND_PORT` has no effect unless the configuration has a `port` key. With 3.0.5 it works without one, and also overrides a `port` in the file (tested); the chart relies on this.
 - `helm test` with `tls.enabled` doesn't verify the certificate, because it may not name the Service.
+
+## Support
+
+### Talk to the people who build this chart
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=KrakenD%20Helm%20chart%3A%20&body=What%20we%20run%20KrakenD%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this chart read and answer it.
+
+You can write to us about:
+
+- **setup:** values, connecting KrakenD to your other services, production settings;
+- **problems:** a failing upgrade, pods that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the images.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
+
+Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm-charts/issues).
 
 {{ template "chart.valuesSection" . }}

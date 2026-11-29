@@ -2,7 +2,9 @@
 
 ![Version: 0.1.4](https://img.shields.io/badge/Version-0.1.4-informational?style=flat-square) ![AppVersion: 0.17.9](https://img.shields.io/badge/AppVersion-0.17.9-informational?style=flat-square)
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running TigerBeetle in production? Email an engineer](https://img.shields.io/badge/Running_TigerBeetle_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=TigerBeetle%20Helm%20chart%3A%20&body=What%20we%20run%20TigerBeetle%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=TigerBeetle%20Helm%20chart%3A%20)**
 
 Helm chart for **[TigerBeetle](https://github.com/tigerbeetle/tigerbeetle)**, the financial transactions database for double-entry accounting (ledgers, payments, balances). It runs a **replicated TigerBeetle cluster of 3 or 6 replicas** (or a single replica for development) on TigerBeetle's **official image** `ghcr.io/tigerbeetle/tigerbeetle`. It handles what makes TigerBeetle hard on Kubernetes: stable IP addresses for every replica, formatting data files once, **safe recovery of a lost replica with `tigerbeetle recover`**, io_uring and seccomp, and **rolling upgrades without downtime**. Replicas run as non-root on a read-only filesystem, with a PodDisruptionBudget, anti-affinity, optional **Prometheus metrics** and a `helm test`.
 
@@ -238,6 +240,24 @@ metrics:
 - The chart reads the generated cluster ID and the bootstrap state from the cluster with Helm's `lookup`. Tools that render with `helm template`, such as Argo CD, can't do that: set `cluster.id`. The safety guards for the replica count and cluster ID don't apply there. Argo CD wasn't tested.
 - Tested on IPv4 only. The scripts handle IPv6 addresses, but this wasn't tested.
 - `helm uninstall` keeps the volumes and the ConfigMaps `<release>-tigerbeetle` and `<release>-tigerbeetle-bootstrapped`, so a reinstall continues the same cluster. Delete all three to start over.
+
+## Support
+
+### Talk to the people who build this chart
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=TigerBeetle%20Helm%20chart%3A%20&body=What%20we%20run%20TigerBeetle%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this chart read and answer it.
+
+You can write to us about:
+
+- **setup:** values, connecting TigerBeetle to your other services, production settings;
+- **problems:** a failing upgrade, pods that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the images.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
+
+Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm-charts/issues).
 
 ## Values
 

@@ -2,7 +2,9 @@
 
 ![Version: 0.1.0](https://img.shields.io/badge/Version-0.1.0-informational?style=flat-square) ![AppVersion: 0.58.0](https://img.shields.io/badge/AppVersion-0.58.0-informational?style=flat-square)
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running Otari in production? Email an engineer](https://img.shields.io/badge/Running_Otari_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=Otari%20Helm%20chart%3A%20&body=What%20we%20run%20Otari%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Otari%20Helm%20chart%3A%20)**
 
 Helm chart for **[Otari](https://github.com/mozilla-ai/otari)**, Mozilla.ai's open-source, self-hosted **AI gateway and LLM proxy**: one OpenAI-compatible endpoint for 40+ model providers, with virtual API keys, budgets, rate limits, usage and cost tracking, and an admin dashboard. The chart runs the **official `mzdotai/otari` image** as a single pod on SQLite for evaluation, or **highly available** with several replicas on PostgreSQL, with database migrations in a Job, **rate limits shared through Redis**, uploads in **S3**, Prometheus metrics, Ingress or Gateway API, and all of Otari's keys generated for you. It runs under Pod Security `restricted`.
 
@@ -289,6 +291,24 @@ Every `helm upgrade` runs the migration Job first; if it fails, the pods are not
 **Why does Otari log `TooManyConnectionsError sqlstate=53300`?** PostgreSQL has no free connections. Each replica can use up to 35; see [Database connections](#database-connections).
 
 **Can I use Argo CD or Flux?** Yes, with `secrets.existingSecret` (see [Keys and secrets](#keys-and-secrets)).
+
+## Support
+
+### Talk to the people who build this chart
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Otari%20Helm%20chart%3A%20&body=What%20we%20run%20Otari%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this chart read and answer it.
+
+You can write to us about:
+
+- **setup:** values, connecting Otari to your other services, production settings;
+- **problems:** a failing upgrade, pods that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the images.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
+
+Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm-charts/issues).
 
 ## Values
 
