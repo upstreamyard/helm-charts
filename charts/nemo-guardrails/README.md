@@ -1,6 +1,6 @@
 # NeMo Guardrails Helm chart: NVIDIA NeMo Guardrails on Kubernetes
 
-![Version: 0.1.5](https://img.shields.io/badge/Version-0.1.5-informational?style=flat-square) ![AppVersion: 0.25.0](https://img.shields.io/badge/AppVersion-0.25.0-informational?style=flat-square)
+![Version: 0.1.6](https://img.shields.io/badge/Version-0.1.6-informational?style=flat-square) ![AppVersion: 0.25.0](https://img.shields.io/badge/AppVersion-0.25.0-informational?style=flat-square)
 
 > Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
 
@@ -244,7 +244,7 @@ Rails such as PII detection with Presidio or LangChain providers (Anthropic, Ver
 
 **Why does a request return `No guardrails config_id provided and server has no default configuration`?** That happens with servers started without `--default-config-id`; this chart always sets it (`defaultConfigId`).
 
-**Can I use a path prefix such as `/guardrails`?** Use path rewriting in your Ingress. The server's own `--prefix` (in `extraArgs`) works with this chart's sub-folder layout, but fails with a single top-level configuration (NeMo Guardrails 0.24.1).
+**Can I use a path prefix such as `/guardrails`?** Use path rewriting in your Ingress. The server's own `--prefix` (in `extraArgs`) works with this chart's sub-folder layout, but fails with a single top-level configuration (tested with NeMo Guardrails 0.24.1 and 0.25.0).
 
 **Which LLM should do the checks?** A capable one: in our test, a 1.5B-parameter model let a prompt injection through. NVIDIA's NemoGuard models are made for these checks.
 
