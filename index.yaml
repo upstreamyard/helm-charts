@@ -4755,6 +4755,60 @@ entries:
     urls:
     - https://github.com/upstreamyard/helm-charts/releases/download/fineract-0.1.0/fineract-0.1.0.tgz
     version: 0.1.0
+  graphiti-mcp:
+  - annotations:
+      artifacthub.io/category: ai-machine-learning
+      artifacthub.io/changes: |
+        - kind: added
+          description: First release of the Graphiti MCP server chart
+      artifacthub.io/images: |
+        - name: knowledge-graph-mcp
+          image: zepai/knowledge-graph-mcp:1.1.5-standalone
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Graphiti
+          url: https://github.com/getzep/graphiti
+      artifacthub.io/prerelease: "false"
+      artifacthub.io/signKey: |
+        fingerprint: 9B416F989B7E6C65F7F3BFAE7689688B20EC7813
+        url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
+    apiVersion: v2
+    appVersion: 1.1.5
+    created: "2026-11-29T11:21:00.42141335Z"
+    description: Graphiti MCP server Helm chart for Kubernetes. Zep's open-source
+      temporal knowledge graph memory for AI agents (Claude, Cursor, any MCP client)
+      over streamable HTTP, on the official knowledge-graph-mcp image, with FalkorDB
+      or Neo4j, OpenAI, Azure OpenAI, Anthropic, Gemini, Groq or any OpenAI-compatible
+      LLM (vLLM, Ollama, LiteLLM), API keys in Secrets, non-root on a read-only filesystem,
+      NetworkPolicy, Ingress or Gateway API and helm test. Community chart by upstreamyard,
+      not an official Graphiti chart. Graphiti is licensed under Apache-2.0.
+    digest: 39dea9d92c04ab060771bc8dcbf5f7073ce1323e6a6936629d3753db93172797
+    home: https://github.com/upstreamyard/helm-charts/tree/main/charts/graphiti-mcp
+    icon: https://upstreamyard.github.io/helm-charts/logo.png
+    keywords:
+    - graphiti
+    - graphiti-mcp
+    - zep
+    - mcp
+    - mcp-server
+    - model-context-protocol
+    - agent-memory
+    - knowledge-graph
+    - graphrag
+    - falkordb
+    - neo4j
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - name: upstreamyard
+      url: https://github.com/upstreamyard
+    name: graphiti-mcp
+    sources:
+    - https://github.com/upstreamyard/helm-charts
+    - https://github.com/getzep/graphiti
+    type: application
+    urls:
+    - https://github.com/upstreamyard/helm-charts/releases/download/graphiti-mcp-0.1.0/graphiti-mcp-0.1.0.tgz
+    version: 0.1.0
   krakend:
   - annotations:
       artifacthub.io/category: networking
@@ -8920,4 +8974,4 @@ entries:
     urls:
     - https://github.com/upstreamyard/helm-charts/releases/download/xxl-job-0.1.0/xxl-job-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-29T08:49:40.322268523Z"
+generated: "2026-11-29T11:21:00.421619122Z"
