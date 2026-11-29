@@ -1,0 +1,54 @@
+{{- $full := include "nifi.fullname" . }}
+{{- $ns := .Release.Namespace }}
+Apache NiFi {{ include "nifi.image" . | splitList ":" | last }} is deployed as "{{ $full }}": a cluster of {{ .Values.replicaCount }} node(s), coordinated through Kubernetes Leases (no ZooKeeper).
+
+Open the UI:
+
+  kubectl -n {{ $ns }} port-forward svc/{{ $full }} 8443:{{ .Values.service.port }}
+  https://localhost:8443/nifi/
+
+  Use local port 8443: NiFi refuses other ports with "HTTP ERROR 421 Invalid Port Requested".
+{{- if eq .Values.tls.source "generated" }}
+  The certificate is signed by the chart's own CA. Trust it, or accept the browser warning:
+
+    kubectl -n {{ $ns }} get secret {{ include "nifi.tlsSecretName" . }} -o jsonpath='{.data.ca\.crt}' | base64 -d > nifi-ca.crt
+{{- end }}
+{{- if .Values.ingress.enabled }}
+
+  Or through the Ingress: {{ range $i, $h := .Values.ingress.hosts }}{{ if $i }}, {{ end }}https://{{ $h.host }}/nifi/{{ end }}
+  (the controller must use HTTPS to NiFi and sticky sessions; see "Ingress" in the README)
+{{- end }}
+
+{{- if eq .Values.auth.mode "singleUser" }}
+
+Log in:
+{{- if .Values.auth.singleUser.existingSecret }}
+  username and password from the Secret {{ .Values.auth.singleUser.existingSecret }}
+{{- else }}
+  kubectl -n {{ $ns }} get secret {{ include "nifi.secretName" . }} -o jsonpath='{.data.username}' | base64 -d; echo
+  kubectl -n {{ $ns }} get secret {{ include "nifi.secretName" . }} -o jsonpath='{.data.password}' | base64 -d; echo
+{{- end }}
+
+  Single-user mode has one account, and it can do everything. For teams, use auth.mode=oidc or ldap.
+{{- else }}
+
+Log in with {{ .Values.auth.mode | upper }}. {{ .Values.auth.initialAdminIdentity | quote }} is the initial admin and grants
+everyone else access in the UI (Users and Policies in the menu).
+{{- end }}
+
+Check the cluster:
+
+  helm test {{ .Release.Name }} -n {{ $ns }}
+{{- if not .Values.nifi.sensitivePropsKey.existingSecret }}
+
+IMPORTANT: back up the Secret {{ include "nifi.secretName" . }} (kept after helm uninstall). Its sensitive-props-key
+decrypts the passwords stored in your flow; without it they are lost.
+{{- end }}
+{{- if not .Values.persistence.enabled }}
+
+WARNING: persistence is disabled. Flows and queued data are lost when a pod restarts.
+{{- end }}
+{{- if eq (int .Values.replicaCount) 1 }}
+
+NOTE: one node has no fault tolerance. Scale up any time with --set replicaCount=3.
+{{- end }}

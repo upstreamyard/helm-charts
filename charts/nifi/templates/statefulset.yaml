@@ -1,0 +1,272 @@
+{{- include "nifi.validate" . }}
+{{- $full := include "nifi.fullname" . }}
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ $full }}
+  labels:
+    {{- include "nifi.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  serviceName: {{ include "nifi.headless" . }}
+  # All nodes start together: a new cluster's flow election waits for every node. Rolling updates
+  # still replace one pod at a time.
+  podManagementPolicy: Parallel
+  updateStrategy:
+    type: RollingUpdate
+  {{- if .Values.persistence.enabled }}
+  persistentVolumeClaimRetentionPolicy:
+    {{- toYaml .Values.persistence.retentionPolicy | nindent 4 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "nifi.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "nifi.selectorLabels" . | nindent 8 }}
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        checksum/scripts: {{ include (print $.Template.BasePath "/scripts-configmap.yaml") . | sha256sum }}
+        checksum/credentials: {{ toYaml (list .Values.auth .Values.nifi.sensitivePropsKey) | sha256sum }}
+        {{- with .Values.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      serviceAccountName: {{ include "nifi.serviceAccountName" . }}
+      # NiFi talks to the Kubernetes API for leader election (Leases) and cluster state (ConfigMaps).
+      automountServiceAccountToken: true
+      enableServiceLinks: false
+      {{- with .Values.priorityClassName }}
+      priorityClassName: {{ . }}
+      {{- end }}
+      terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      initContainers:
+        - name: init-conf
+          image: {{ include "nifi.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["/bin/sh", "/scripts/nifi.sh", "init"]
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 64Mi
+          volumeMounts:
+            - name: conf
+              mountPath: /conf-out
+            - name: scripts
+              mountPath: /scripts
+              readOnly: true
+        {{- with .Values.extraInitContainers }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      containers:
+        - name: nifi
+          image: {{ include "nifi.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["/bin/sh", "/scripts/nifi.sh", "start"]
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: STATEFULSET
+              value: {{ $full | quote }}
+            - name: HEADLESS_SERVICE
+              value: {{ include "nifi.headless" . | quote }}
+            - name: CLUSTER_DOMAIN
+              value: {{ .Values.clusterDomain | quote }}
+            - name: NIFI_HEAP
+              value: {{ .Values.nifi.heap | quote }}
+            - name: NIFI_EXTRA_JAVA_ARGS
+              value: {{ join " " .Values.nifi.extraJavaArgs | quote }}
+            - name: GRACEFUL_SHUTDOWN_SECONDS
+              value: {{ .Values.nifi.gracefulShutdownSeconds | quote }}
+            - name: LOG_TOTAL_SIZE_CAP
+              value: {{ .Values.logs.totalSizeCap | quote }}
+            - name: DECOMMISSION_ON_SCALE_DOWN
+              value: {{ .Values.decommissionOnScaleDown | quote }}
+            - name: NIFI_SENSITIVE_PROPS_KEY
+              valueFrom:
+                secretKeyRef:
+                  {{- if .Values.nifi.sensitivePropsKey.existingSecret }}
+                  name: {{ .Values.nifi.sensitivePropsKey.existingSecret }}
+                  key: {{ .Values.nifi.sensitivePropsKey.existingSecretKey }}
+                  {{- else }}
+                  name: {{ include "nifi.secretName" . }}
+                  key: sensitive-props-key
+                  {{- end }}
+            {{- if eq .Values.auth.mode "singleUser" }}
+            {{- $s := .Values.auth.singleUser }}
+            - name: SINGLE_USER_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: {{ default (include "nifi.secretName" .) $s.existingSecret }}
+                  key: {{ if $s.existingSecret }}{{ $s.usernameKey }}{{ else }}username{{ end }}
+            - name: SINGLE_USER_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ default (include "nifi.secretName" .) $s.existingSecret }}
+                  key: {{ if $s.existingSecret }}{{ $s.passwordKey }}{{ else }}password{{ end }}
+            {{- end }}
+            {{- if and (eq .Values.auth.mode "oidc") (or .Values.auth.oidc.clientSecret .Values.auth.oidc.existingSecret) }}
+            - name: OIDC_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ default (include "nifi.secretName" .) .Values.auth.oidc.existingSecret }}
+                  key: {{ if .Values.auth.oidc.existingSecret }}{{ .Values.auth.oidc.existingSecretKey }}{{ else }}oidc-client-secret{{ end }}
+            {{- end }}
+            {{- if and (eq .Values.auth.mode "ldap") (or .Values.auth.ldap.managerPassword .Values.auth.ldap.existingSecret) }}
+            - name: LDAP_MANAGER_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ default (include "nifi.secretName" .) .Values.auth.ldap.existingSecret }}
+                  key: {{ if .Values.auth.ldap.existingSecret }}{{ .Values.auth.ldap.existingSecretKey }}{{ else }}ldap-manager-password{{ end }}
+            {{- end }}
+            {{- with .Values.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          {{- with .Values.extraEnvFrom }}
+          envFrom:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          ports:
+            - name: https
+              containerPort: {{ .Values.ports.https }}
+              protocol: TCP
+            - name: cluster
+              containerPort: {{ .Values.ports.cluster }}
+              protocol: TCP
+            - name: load-balance
+              containerPort: {{ .Values.ports.loadBalance }}
+              protocol: TCP
+          {{- with .Values.startupProbe }}
+          startupProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.livenessProbe }}
+          livenessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.readinessProbe }}
+          readinessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/sh", "/scripts/nifi.sh", "prestop"]
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            {{- include "nifi.volumeMounts" . | nindent 12 }}
+            {{- with .Values.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+      volumes:
+        - name: conf
+          emptyDir: {}
+        - name: work
+          emptyDir: {}
+        - name: logs
+          emptyDir: {}
+        - name: run
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+        - name: scripts
+          configMap:
+            name: {{ $full }}-scripts
+        - name: chart-config
+          configMap:
+            name: {{ $full }}-config
+        - name: tls
+          secret:
+            secretName: {{ include "nifi.tlsSecretName" . }}
+            # Not the CA's private key.
+            items:
+              - key: tls.crt
+                path: tls.crt
+              - key: tls.key
+                path: tls.key
+              - key: ca.crt
+                path: ca.crt
+        {{- if not .Values.persistence.enabled }}
+        - name: data
+          emptyDir: {}
+        {{- end }}
+        {{- with .Values.extraVolumes }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      {{- if .Values.affinity }}
+      affinity:
+        {{- toYaml .Values.affinity | nindent 8 }}
+      {{- else if eq .Values.podAntiAffinityPreset "soft" }}
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels:
+                    {{- include "nifi.selectorLabels" . | nindent 20 }}
+      {{- else if eq .Values.podAntiAffinityPreset "hard" }}
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  {{- include "nifi.selectorLabels" . | nindent 18 }}
+      {{- end }}
+      {{- with .Values.topologySpreadConstraints }}
+      topologySpreadConstraints:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+  {{- if .Values.persistence.enabled }}
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+        labels:
+          {{- include "nifi.selectorLabels" . | nindent 10 }}
+        {{- with .Values.persistence.annotations }}
+        annotations:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
+      spec:
+        accessModes:
+          {{- toYaml .Values.persistence.accessModes | nindent 10 }}
+        {{- with .Values.persistence.storageClass }}
+        storageClassName: {{ . | quote }}
+        {{- end }}
+        resources:
+          requests:
+            storage: {{ .Values.persistence.size }}
+  {{- end }}

@@ -1,0 +1,295 @@
+# -- Number of NiFi nodes. All nodes form one cluster (also with 1 node, so you can scale up later without changing anything else). Scaling down offloads the removed nodes' queued data to the remaining nodes first (see `decommissionOnScaleDown`).
+replicaCount: 3
+
+image:
+  # -- Image repository. The chart uses the official Apache NiFi image.
+  repository: docker.io/apache/nifi
+  # -- Image tag. Defaults to the chart's appVersion. Changing it upgrades the cluster one node at a time.
+  tag: ""
+  # -- Image pull policy.
+  pullPolicy: IfNotPresent
+
+# -- Secrets for pulling from a private registry.
+imagePullSecrets: []
+# -- Override the chart name in resource names.
+nameOverride: ""
+# -- Override the full resource name.
+fullnameOverride: ""
+
+# -- Kubernetes cluster DNS domain, used for the node addresses and certificates.
+clusterDomain: cluster.local
+
+nifi:
+  # -- Java heap (`-Xms` and `-Xmx`). Keep `resources.limits.memory` at about heap + 1.5 GiB for the JVM's other memory and Python processors.
+  heap: 2g
+  # -- Extra JVM arguments, e.g. `-XX:+UseG1GC`.
+  extraJavaArgs: []
+  # -- Extra `nifi.properties` entries. They win over the chart's settings. `${VAR}` is replaced with the container's environment variable `VAR`, so secrets can come from `extraEnv` (e.g. `nifi.security.user.oidc.client.secret: ${OIDC_SECRET}`).
+  properties: {}
+  # -- How long a starting cluster waits for all nodes to vote on the flow (`nifi.cluster.flow.election.max.wait.time`). The vote ends earlier once all `replicaCount` nodes have joined.
+  flowElectionMaxWait: 5 mins
+  # -- Seconds NiFi waits for processors to stop on shutdown (`graceful.shutdown.seconds`).
+  gracefulShutdownSeconds: 20
+  # -- Enable NiFi 2's Python processors (`nifi.python.command=python3`).
+  python: true
+  sensitivePropsKey:
+    # -- Key that encrypts passwords and other sensitive properties in the flow (`nifi.sensitive.props.key`), at least 12 characters. Empty: a random key is generated on the first install and kept in the Secret `<release>-nifi` (also after `helm uninstall`). Must never change: without it the flow's sensitive values can't be decrypted. Set it explicitly (or use `existingSecret`) for GitOps tools that render with `helm template`.
+    value: ""
+    # -- Existing Secret with the key, instead of `value`.
+    existingSecret: ""
+    # -- Key in `existingSecret`.
+    existingSecretKey: sensitive-props-key
+
+auth:
+  # -- How users log in: `singleUser` (one user with a password, NiFi's default; everyone logged in is an admin), `oidc` (OpenID Connect, e.g. Keycloak, Entra ID, Okta) or `ldap` (username and password checked against LDAP or Active Directory). With `oidc` and `ldap`, `auth.initialAdminIdentity` gets the admin policies and manages everyone else's in the UI.
+  mode: singleUser
+  singleUser:
+    # -- Username.
+    username: admin
+    # -- Password, at least 12 characters. Empty: a random one is generated on the first install and kept in the Secret `<release>-nifi`.
+    password: ""
+    # -- Existing Secret with the credentials, instead of `username`/`password`.
+    existingSecret: ""
+    # -- Key of the username in `existingSecret`.
+    usernameKey: username
+    # -- Key of the password in `existingSecret`.
+    passwordKey: password
+  # -- Identity of the first admin with `oidc` or `ldap`, exactly as NiFi sees it after login: the claim from `auth.oidc.claimIdentifyingUser` (e.g. an email address), or the LDAP username or DN (see `auth.ldap.identityStrategy`).
+  initialAdminIdentity: ""
+  oidc:
+    # -- OpenID Connect discovery URL, e.g. `https://keycloak.example.com/realms/acme/.well-known/openid-configuration`.
+    discoveryUrl: ""
+    # -- Client ID.
+    clientId: ""
+    # -- Client secret. Use `existingSecret` in production.
+    clientSecret: ""
+    # -- Existing Secret with the client secret, instead of `clientSecret`.
+    existingSecret: ""
+    # -- Key in `existingSecret`.
+    existingSecretKey: client-secret
+    # -- Claim that identifies the user.
+    claimIdentifyingUser: email
+    # -- Claim with the user's groups.
+    claimGroups: groups
+    # -- Scopes requested in addition to `openid`.
+    additionalScopes: offline_access
+    # -- Which certificates NiFi trusts when it calls the OIDC provider: `JDK` (public CAs) or `NIFI` (the chart's `ca.crt`, for a provider with a private CA).
+    truststoreStrategy: JDK
+  ldap:
+    # -- LDAP URL, e.g. `ldap://openldap.ldap.svc:389` or `ldaps://dc1.example.com:636`.
+    url: ""
+    # -- `SIMPLE` (plain or `ldaps://` with public CAs), `START_TLS`, `LDAPS` or `ANONYMOUS`.
+    authenticationStrategy: SIMPLE
+    # -- DN that NiFi binds with to search for users.
+    managerDn: ""
+    # -- Its password. Use `existingSecret` in production.
+    managerPassword: ""
+    # -- Existing Secret with the manager password, instead of `managerPassword`.
+    existingSecret: ""
+    # -- Key in `existingSecret`.
+    existingSecretKey: manager-password
+    # -- Where users are searched, e.g. `ou=people,dc=example,dc=com`.
+    userSearchBase: ""
+    # -- Filter for the login name, e.g. `(uid={0})` (OpenLDAP) or `(sAMAccountName={0})` (Active Directory).
+    userSearchFilter: "(uid={0})"
+    # -- `USE_USERNAME` (the identity is the login name) or `USE_DN` (the full DN).
+    identityStrategy: USE_USERNAME
+    # -- How long a login stays valid.
+    authenticationExpiration: 12 hours
+    # -- Referral handling: `FOLLOW`, `IGNORE` or `THROW`.
+    referralStrategy: FOLLOW
+  # -- Your own `authorizers.xml`, replacing the one the chart renders (e.g. to sync users and groups from LDAP). `${VAR}` is replaced as in `nifi.properties`.
+  authorizersXml: ""
+  # -- Your own `login-identity-providers.xml`, replacing the one the chart renders.
+  loginIdentityProvidersXml: ""
+
+tls:
+  # -- Where the node certificate comes from: `generated` (the chart creates a CA and a certificate for all nodes, valid 10 years), `certManager` (a cert-manager Certificate, renewed automatically) or `existingSecret` (your own Secret with `tls.crt`, `tls.key` and `ca.crt`). NiFi reloads renewed certificates without a restart.
+  source: generated
+  # -- Secret with `tls.crt`, `tls.key` (PEM) and `ca.crt`, for `source: existingSecret`. The certificate must be valid for `*.<release>-nifi-headless.<namespace>.svc.<clusterDomain>`, for client and server use.
+  existingSecret: ""
+  # -- Identity of the nodes: the subject DN of the certificate exactly as NiFi prints it (e.g. `CN=nifi-node, O=Example`). Only needed with `source: existingSecret` and `auth.mode` `oidc` or `ldap`. Empty: `CN=<release>-nifi-node`.
+  nodeIdentity: ""
+  # -- Extra DNS names for the certificate, e.g. the host of a load balancer that passes TLS through.
+  extraDnsNames: []
+  certManager:
+    # -- Issuer or ClusterIssuer that signs the certificate. It must put `ca.crt` into the Secret (CA and self-signed issuers do; for ACME use `existingSecret`).
+    issuerRef:
+      name: ""
+      kind: Issuer
+      group: cert-manager.io
+    # -- Certificate lifetime.
+    duration: 2160h
+    # -- Renew this long before expiry.
+    renewBefore: 360h
+
+# -- On scale-down, the removed nodes disconnect, move their queued data to the remaining nodes and leave the cluster before they stop. Without it, a removed node stays in the cluster as "disconnected", and NiFi refuses flow changes until you delete it in the UI.
+decommissionOnScaleDown: true
+
+ports:
+  # -- HTTPS port of the UI and REST API.
+  https: 8443
+  # -- Cluster protocol port (node to node, TLS).
+  cluster: 11443
+  # -- Port for load-balanced connections between nodes (TLS).
+  loadBalance: 6342
+
+service:
+  # -- Service type for the UI and REST API.
+  type: ClusterIP
+  # -- Service port.
+  port: 8443
+  # -- Annotations, e.g. for a cloud load balancer.
+  annotations: {}
+  # -- Keep each client on the same node. NiFi requires this: a login is only valid on the node that issued it.
+  sessionAffinity: ClientIP
+
+ingress:
+  # -- Create an Ingress for the UI. The controller must talk HTTPS to NiFi and keep each browser on one node (sticky sessions); see "Ingress" in the README for the annotations.
+  enabled: false
+  # -- Ingress class.
+  className: ""
+  # -- Annotations, e.g. for backend HTTPS and sticky sessions.
+  annotations: {}
+  # -- Host names. They are added to `nifi.web.proxy.host` and the certificate automatically.
+  hosts:
+    - host: nifi.example.com
+      path: /
+      pathType: Prefix
+  # -- TLS settings of the Ingress (the certificate browsers see).
+  tls: []
+
+persistence:
+  # -- Store each node's flow, repositories and local state on a PersistentVolumeClaim. If false, an emptyDir is used and the data is lost when a pod is deleted (testing only).
+  enabled: true
+  # -- Storage class. Empty uses the cluster default.
+  storageClass: ""
+  # -- Access modes of the volume.
+  accessModes:
+    - ReadWriteOnce
+  # -- Volume size per node. The content and provenance repositories use most of it; NiFi stops accepting data when the disk is almost full.
+  size: 20Gi
+  # -- Annotations for the PersistentVolumeClaims.
+  annotations: {}
+  # -- What happens to the claims when the StatefulSet is scaled down or deleted (`persistentVolumeClaimRetentionPolicy`, Kubernetes 1.27+). `Retain` keeps them.
+  retentionPolicy:
+    whenScaled: Retain
+    whenDeleted: Retain
+
+logs:
+  # -- Maximum size of each of NiFi's log files (app, user, request, bootstrap) on the pod's disk, including rotated files. The app log is also printed to the container log.
+  totalSizeCap: 256MB
+
+resources:
+  requests:
+    # -- CPU request.
+    cpu: "1"
+    # -- Memory request.
+    memory: 3584Mi
+  limits:
+    # -- Memory limit. About `nifi.heap` + 1.5 GiB.
+    memory: 3584Mi
+
+serviceAccount:
+  # -- Create a ServiceAccount. NiFi needs one: it keeps leader election in Leases and cluster state in ConfigMaps.
+  create: true
+  # -- Name of the ServiceAccount. Empty: the full name.
+  name: ""
+  # -- Annotations, e.g. for cloud IAM.
+  annotations: {}
+
+rbac:
+  # -- Create a Role and RoleBinding for Leases, ConfigMaps and reading the StatefulSet (for `decommissionOnScaleDown`).
+  create: true
+
+# -- Pod security context. The official image runs as UID 1000.
+podSecurityContext:
+  runAsUser: 1000
+  runAsGroup: 1000
+  runAsNonRoot: true
+  fsGroup: 1000
+  fsGroupChangePolicy: OnRootMismatch
+  seccompProfile:
+    type: RuntimeDefault
+
+# -- Container security context.
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+# -- Spread nodes across Kubernetes nodes: `soft` (preferred), `hard` (required) or `none`. Ignored when `affinity` is set.
+podAntiAffinityPreset: soft
+# -- Custom affinity rules. Replaces `podAntiAffinityPreset`.
+affinity: {}
+# -- Topology spread constraints, e.g. across zones.
+topologySpreadConstraints: []
+# -- Node selector.
+nodeSelector: {}
+# -- Tolerations.
+tolerations: []
+# -- Priority class name.
+priorityClassName: ""
+# -- Extra pod annotations.
+podAnnotations: {}
+# -- Extra pod labels.
+podLabels: {}
+
+# -- Seconds Kubernetes waits after a pod is told to stop. A normal stop takes about `nifi.gracefulShutdownSeconds`; a node removed by a scale-down first moves its queued data to the other nodes, which can take longer.
+terminationGracePeriodSeconds: 600
+
+# -- Startup probe: NiFi's management server answers. Allows 10 minutes for the first start (unpacking NARs).
+startupProbe:
+  exec:
+    command: ["/bin/sh", "/scripts/nifi.sh", "live"]
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 60
+# -- Liveness probe: NiFi's management server answers.
+livenessProbe:
+  exec:
+    command: ["/bin/sh", "/scripts/nifi.sh", "live"]
+  periodSeconds: 20
+  timeoutSeconds: 5
+  failureThreshold: 6
+# -- Readiness probe: the node is connected to the cluster.
+readinessProbe:
+  exec:
+    command: ["/bin/sh", "/scripts/nifi.sh", "ready"]
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+
+podDisruptionBudget:
+  # -- Create a PodDisruptionBudget (only with more than one node).
+  enabled: true
+  # -- Nodes that may be down at once during voluntary disruptions such as node drains.
+  maxUnavailable: 1
+
+metrics:
+  # -- Let Prometheus scrape NiFi's metrics (`/nifi-api/flow/metrics/prometheus` on every node). NiFi only serves them to logged-in clients, so the chart creates a client certificate for Prometheus (Secret `<release>-nifi-metrics`, identity `CN=<release>-nifi-metrics`). With `auth.mode` `oidc` or `ldap`, give that user the "view the user interface" policy once in the UI.
+  enabled: false
+  # -- Secret with the client certificate (`tls.crt`, `tls.key`, `ca.crt`), for `tls.source: existingSecret`. Its subject is the identity that needs the policy.
+  clientCertSecret: ""
+  serviceMonitor:
+    # -- Create a Prometheus Operator ServiceMonitor that scrapes every node by its DNS name (the certificate doesn't cover pod IPs).
+    enabled: false
+    # -- Scrape interval.
+    interval: 30s
+    # -- Scrape timeout.
+    scrapeTimeout: 20s
+    # -- Extra labels, e.g. the one your Prometheus selects on.
+    labels: {}
+
+# -- Extra environment variables for NiFi, e.g. secrets referenced as `${VAR}` in `nifi.properties`.
+extraEnv: []
+# -- Extra `envFrom` sources.
+extraEnvFrom: []
+# -- Extra volumes, e.g. for custom NARs.
+extraVolumes: []
+# -- Extra volume mounts. Mount custom NARs at `/opt/nifi/nifi-current/extensions`; NiFi loads them from there.
+extraVolumeMounts: []
+# -- Extra init containers, e.g. one that downloads NARs into a shared volume.
+extraInitContainers: []

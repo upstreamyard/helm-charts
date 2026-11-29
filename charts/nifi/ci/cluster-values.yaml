@@ -1,0 +1,14 @@
+# Three-node cluster, sized for a CI runner. helm test checks that all nodes are connected.
+replicaCount: 3
+nifi:
+  heap: 1g
+resources:
+  requests:
+    cpu: 250m
+    memory: 2Gi
+  limits:
+    memory: 2Gi
+persistence:
+  size: 2Gi
+metrics:
+  enabled: true

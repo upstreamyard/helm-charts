@@ -1,0 +1,22 @@
+# One node without persistence, with an explicit login and an Ingress.
+replicaCount: 1
+nifi:
+  heap: 1g
+resources:
+  requests:
+    cpu: 250m
+    memory: 2Gi
+  limits:
+    memory: 2Gi
+persistence:
+  enabled: false
+auth:
+  singleUser:
+    username: ci-admin
+    password: ci-password-1234
+ingress:
+  enabled: true
+  hosts:
+    - host: nifi.ci.test
+      path: /
+      pathType: Prefix
