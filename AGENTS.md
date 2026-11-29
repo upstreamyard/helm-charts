@@ -37,6 +37,7 @@ Rules:
 
 - Never push to `main`. Create a branch and open a pull request into `main`.
 - Bump the chart `version` on every change to a chart, also for README-only changes; CI enforces this. Run `scripts/bump-changed-charts.sh "<what changed>"` before pushing: it bumps the patch version of every changed chart, sets the `artifacthub.io/changes` annotation and regenerates the READMEs. Enable the pre-push check once per clone: `git config core.hooksPath scripts/git-hooks`.
+- CI lints every changed chart but installs only charts with more than a docs change (`README.md`, `README.md.gotmpl`, and `version` and `artifacthub.io/changes` in `Chart.yaml`).
 - Every chart sets `icon: https://upstreamyard.github.io/helm-charts/logo.png` (the upstreamyard logo, `logo.png` in this repo, published to GitHub Pages by `release.yml`).
 - Regenerate chart READMEs after changing `values.yaml` or `README.md.gotmpl`: `helm-docs --chart-search-root charts`. Write a `# --` comment above every value.
 - Follow the app's own project documentation for deployment behaviour (probes, migrations, required services), and link to it rather than restating it.
