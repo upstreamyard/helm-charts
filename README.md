@@ -63,4 +63,4 @@ cosign verify ghcr.io/upstreamyard/charts/aegra:<chart-version> \
 
 ## Contributing
 
-Open a PR against `main`. Bump the chart `version` for every chart change, and regenerate the chart README with [helm-docs](https://github.com/norwoodj/helm-docs): `helm-docs --chart-search-root charts`.
+Open a PR against `main`. Bump the chart `version` for every chart change, and regenerate the chart README with [helm-docs](https://github.com/norwoodj/helm-docs): `helm-docs --chart-search-root charts`. `scripts/bump-changed-charts.sh "<what changed>"` does both for every chart you changed. To check before each push, run `git config core.hooksPath scripts/git-hooks` once.
