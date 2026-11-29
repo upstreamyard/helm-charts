@@ -5842,6 +5842,58 @@ entries:
       artifacthub.io/category: ai-machine-learning
       artifacthub.io/changes: |
         - kind: changed
+          description: Update localai to 5.1.0
+      artifacthub.io/images: |
+        - name: localai
+          image: localai/localai:v5.1.0
+      artifacthub.io/license: MIT
+      artifacthub.io/links: |
+        - name: LocalAI
+          url: https://github.com/mudler/LocalAI
+      artifacthub.io/prerelease: "false"
+      artifacthub.io/signKey: |
+        fingerprint: 9B416F989B7E6C65F7F3BFAE7689688B20EC7813
+        url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
+    apiVersion: v2
+    appVersion: 5.1.0
+    created: "2026-11-29T14:44:17.830524688Z"
+    description: LocalAI Helm chart for Kubernetes. Self-hosted OpenAI-compatible
+      API for LLMs, embeddings, images, speech and agents on CPU or GPU (NVIDIA CUDA,
+      AMD ROCm, Intel, Vulkan), as a single server or in distributed mode with scalable
+      frontends and GPU workers on PostgreSQL and NATS. API key by default, admin
+      account created on install, non-root, Prometheus metrics. Community chart by
+      upstreamyard, not an official LocalAI chart.
+    digest: 796b3d20fccf38678546907498a94a607c85017611ece12088fa84384cf7997e
+    home: https://github.com/upstreamyard/helm-charts/tree/main/charts/localai
+    icon: https://upstreamyard.github.io/helm-charts/logo.png
+    keywords:
+    - localai
+    - local-ai
+    - llm
+    - openai-api
+    - self-hosted-ai
+    - llm-inference
+    - llama-cpp
+    - gpu
+    - embeddings
+    - ollama-alternative
+    - ai
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - name: upstreamyard
+      url: https://github.com/upstreamyard
+    name: localai
+    sources:
+    - https://github.com/upstreamyard/helm-charts
+    - https://github.com/mudler/LocalAI
+    type: application
+    urls:
+    - https://github.com/upstreamyard/helm-charts/releases/download/localai-0.1.7/localai-0.1.7.tgz
+    version: 0.1.7
+  - annotations:
+      artifacthub.io/category: ai-machine-learning
+      artifacthub.io/changes: |
+        - kind: changed
           description: Make the contact block more visible in the README
       artifacthub.io/images: |
         - name: localai
@@ -10236,4 +10288,4 @@ entries:
     urls:
     - https://github.com/upstreamyard/helm-charts/releases/download/xxl-job-0.1.0/xxl-job-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-29T12:24:38.545348423Z"
+generated: "2026-11-29T14:44:17.831593587Z"
