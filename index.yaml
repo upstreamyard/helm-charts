@@ -7037,6 +7037,57 @@ entries:
     urls:
     - https://github.com/upstreamyard/helm-charts/releases/download/nemo-guardrails-0.1.0/nemo-guardrails-0.1.0.tgz
     version: 0.1.0
+  nifi:
+  - annotations:
+      artifacthub.io/category: streaming-messaging
+      artifacthub.io/changes: |
+        - kind: added
+          description: First release
+      artifacthub.io/images: |
+        - name: nifi
+          image: docker.io/apache/nifi:2.13.0
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Apache NiFi
+          url: https://github.com/apache/nifi
+      artifacthub.io/prerelease: "false"
+      artifacthub.io/signKey: |
+        fingerprint: 9B416F989B7E6C65F7F3BFAE7689688B20EC7813
+        url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
+    apiVersion: v2
+    appVersion: 2.13.0
+    created: "2026-11-29T15:40:49.341871307Z"
+    description: Apache NiFi Helm chart for Kubernetes. Clustered NiFi 2.x on the
+      official image without ZooKeeper (Kubernetes leader election and state), TLS
+      between nodes generated or from cert-manager, single-user, OIDC or LDAP login,
+      safe scale-down that offloads queued data, non-root and helm test. Community
+      chart by upstreamyard, not an official Apache NiFi chart.
+    digest: d5382e27fac5815dffe8be2e2a9208fcd55d514fcbb066278bcc1e040b6d3b55
+    home: https://github.com/upstreamyard/helm-charts/tree/main/charts/nifi
+    icon: https://upstreamyard.github.io/helm-charts/logo.png
+    keywords:
+    - nifi
+    - apache-nifi
+    - nifi-cluster
+    - dataflow
+    - data-integration
+    - etl
+    - data-pipeline
+    - data-ingestion
+    - flow-based-programming
+    - high-availability
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - name: upstreamyard
+      url: https://github.com/upstreamyard
+    name: nifi
+    sources:
+    - https://github.com/upstreamyard/helm-charts
+    - https://github.com/apache/nifi
+    type: application
+    urls:
+    - https://github.com/upstreamyard/helm-charts/releases/download/nifi-0.1.0/nifi-0.1.0.tgz
+    version: 0.1.0
   otari:
   - annotations:
       artifacthub.io/category: networking
@@ -10288,4 +10339,4 @@ entries:
     urls:
     - https://github.com/upstreamyard/helm-charts/releases/download/xxl-job-0.1.0/xxl-job-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-29T14:44:17.831593587Z"
+generated: "2026-11-29T15:40:49.343225735Z"
