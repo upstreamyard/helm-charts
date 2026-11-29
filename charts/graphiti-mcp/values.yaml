@@ -1,0 +1,256 @@
+# Default values for the Graphiti MCP server chart.
+
+# -- Override the chart name.
+nameOverride: ""
+# -- Override the full name of the release's resources.
+fullnameOverride: ""
+
+image:
+  # -- Graphiti MCP server image: the official image, published by Zep for amd64 and arm64. The chart needs the `-standalone` variant (the server only, without a database in the container).
+  repository: docker.io/zepai/knowledge-graph-mcp
+  # -- Image tag. Empty: `<appVersion>-standalone`.
+  tag: ""
+  # -- Image pull policy.
+  pullPolicy: IfNotPresent
+
+# -- Pull secrets for private registries, e.g. `[{name: my-registry}]`.
+imagePullSecrets: []
+
+# -- Number of pods: 0 or 1. MCP sessions and the queue of episodes waiting for processing live in the pod's memory, so the server can't run as several replicas (see the README).
+replicaCount: 1
+
+database:
+  # -- Graph database: `falkordb` or `neo4j`. It must already run; the chart doesn't install one.
+  provider: falkordb
+  falkordb:
+    # -- FalkorDB address (required for `falkordb`), e.g. `redis://falkordb-falkordb.db.svc:6379`. A single FalkorDB instance or primary; Sentinel isn't supported.
+    uri: ""
+    # -- ACL user name. Empty: the default user.
+    username: ""
+    # -- Password. Stored in the chart's Secret. Empty and no `existingSecret`: no password.
+    password: ""
+    # -- Existing Secret with the password, instead of `password`.
+    existingSecret: ""
+    # -- Key of the password in `existingSecret`.
+    existingSecretKey: password
+    # -- Graph for the default group (`config.graphiti.group_id`). Other group IDs get a graph of their own.
+    database: default_db
+  neo4j:
+    # -- Neo4j address (required for `neo4j`), e.g. `bolt://neo4j.db.svc:7687` or `neo4j+s://xxxx.databases.neo4j.io`.
+    uri: ""
+    # -- User name.
+    username: neo4j
+    # -- Password. Stored in the chart's Secret.
+    password: ""
+    # -- Existing Secret with the password, instead of `password`.
+    existingSecret: ""
+    # -- Key of the password in `existingSecret`.
+    existingSecretKey: password
+    # -- Neo4j database.
+    database: neo4j
+
+# -- API keys for the LLM and embedder providers, stored in the chart's Secret. Keys are the variable names `config` refers to: `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GOOGLE_API_KEY`, `GROQ_API_KEY`, `AZURE_OPENAI_API_KEY`, `VOYAGE_API_KEY`.
+apiKeys: {}
+
+# -- Existing Secret whose keys are those variable names (e.g. `OPENAI_API_KEY`), loaded with `envFrom`. Use it instead of `apiKeys` with Argo CD, External Secrets or Sealed Secrets.
+existingApiKeysSecret: ""
+
+# Graphiti MCP server configuration (`config.yaml`), mounted at /etc/graphiti-mcp/config.yaml.
+# Your values are merged into these defaults, so set only what you change, e.g. `config.llm.model`.
+# Lists such as `entity_types` replace the default list. `${VAR}` and `${VAR:default}` are
+# replaced by environment variables when the server starts. The `server` and `database`
+# sections are set by the chart.
+config:
+  # -- LLM that extracts entities and facts from episodes. `provider`: `openai`, `azure_openai`, `anthropic`, `gemini` or `groq`. For an OpenAI-compatible server (vLLM, Ollama, LiteLLM), keep `openai` and set `providers.openai.api_url`.
+  # @default -- `openai`, `gpt-6-luna` (see values.yaml)
+  llm:
+    provider: openai
+    model: gpt-6-luna
+    max_tokens: 4096
+    # json_schema, or json_object for OpenAI-compatible servers that don't enforce json_schema.
+    structured_output_mode: json_schema
+    providers:
+      openai:
+        api_key: ${OPENAI_API_KEY}
+        api_url: https://api.openai.com/v1
+        organization_id: ${OPENAI_ORGANIZATION_ID:}
+      azure_openai:
+        api_key: ${AZURE_OPENAI_API_KEY}
+        api_version: "2024-10-21"
+        use_azure_ad: false
+      anthropic:
+        api_key: ${ANTHROPIC_API_KEY}
+        api_url: https://api.anthropic.com
+        max_retries: 3
+      gemini:
+        api_key: ${GOOGLE_API_KEY}
+        location: us-central1
+      groq:
+        api_key: ${GROQ_API_KEY}
+        api_url: https://api.groq.com/openai/v1
+
+  # -- Embedding model. `provider`: `openai`, `azure_openai`, `gemini` or `voyage`. `dimensions` must match the model; changing the model later makes stored embeddings unusable for search.
+  # @default -- `openai`, `text-embedding-3-small`, 1536 dimensions (see values.yaml)
+  embedder:
+    provider: openai
+    model: text-embedding-3-small
+    dimensions: 1536
+    providers:
+      openai:
+        api_key: ${OPENAI_API_KEY}
+        api_url: https://api.openai.com/v1
+        organization_id: ${OPENAI_ORGANIZATION_ID:}
+      azure_openai:
+        api_key: ${AZURE_OPENAI_API_KEY}
+        api_version: "2024-10-21"
+        use_azure_ad: false
+      gemini:
+        api_key: ${GOOGLE_API_KEY}
+        location: us-central1
+      voyage:
+        api_key: ${VOYAGE_API_KEY}
+        api_url: https://api.voyageai.com/v1
+        model: voyage-3
+
+  # -- Graphiti settings: the default `group_id` (the graph namespace when a client doesn't name one), `user_id`, `episode_id_prefix`, and the `entity_types` (and optional `edge_types`, `edge_type_map`) that extraction uses.
+  # @default -- group `main` and Graphiti's 10 default entity types (see values.yaml)
+  graphiti:
+    group_id: main
+    episode_id_prefix: ""
+    user_id: mcp_user
+    entity_types:
+      - name: Preference
+        description: User preferences, choices, opinions, or selections (PRIORITIZE over most other types except User/Assistant)
+      - name: Requirement
+        description: Specific needs, features, or functionality that must be fulfilled
+      - name: Procedure
+        description: Standard operating procedures and sequential instructions
+      - name: Location
+        description: Physical or virtual places where activities occur
+      - name: Event
+        description: Time-bound activities, occurrences, or experiences
+      - name: Organization
+        description: Companies, institutions, groups, or formal entities
+      - name: Document
+        description: Information content in various forms (books, articles, reports, etc.)
+      - name: Topic
+        description: Subject of conversation, interest, or knowledge domain (use as last resort)
+      - name: Person
+        description: An individual human referenced in the content
+      - name: Object
+        description: Physical items, tools, devices, or possessions (use as last resort)
+
+# -- Episodes processed at the same time (`SEMAPHORE_LIMIT`). Lower it when the LLM provider answers with HTTP 429 (rate limit); raise it for higher provider tiers.
+semaphoreLimit: 10
+
+# -- Extra environment variables, e.g. variables you refer to in `config`.
+extraEnv: []
+# -- Extra environment from ConfigMaps or Secrets, e.g. `[{secretRef: {name: azure-credentials}}]`.
+extraEnvFrom: []
+# -- Extra volumes, e.g. a CA bundle for an internal LLM endpoint.
+extraVolumes: []
+# -- Extra volume mounts for the server container.
+extraVolumeMounts: []
+
+service:
+  # -- Service type.
+  type: ClusterIP
+  # -- Service port. Clients connect to `http://<service>:<port>/mcp`.
+  port: 8000
+  # -- Service annotations.
+  annotations: {}
+
+ingress:
+  # -- Create an Ingress. The server has no authentication: anyone who reaches it can read and delete the graph, so protect the Ingress (see the README).
+  enabled: false
+  # -- Ingress class, e.g. `nginx`.
+  className: ""
+  # -- Ingress annotations. MCP responses are streamed (server-sent events): turn off response buffering and raise the read or request timeout in your controller, or streams and slow tool calls are cut off.
+  annotations: {}
+  # -- Hosts and paths.
+  hosts:
+    - host: graphiti-mcp.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  # -- TLS settings, e.g. `[{secretName: graphiti-mcp-tls, hosts: [graphiti-mcp.example.com]}]`.
+  tls: []
+
+httpRoute:
+  # -- Create a Gateway API HTTPRoute. The same caution as for `ingress` applies.
+  enabled: false
+  # -- Route annotations.
+  annotations: {}
+  # -- Gateways the route attaches to, e.g. `[{name: internal, namespace: gateway}]`.
+  parentRefs: []
+  # -- Host names, e.g. `[graphiti-mcp.example.com]`.
+  hostnames: []
+  # -- Route timeouts. Gateways cut requests after a default time (Envoy Gateway: 15 s), which ends MCP streams and slow tool calls such as `build_communities`. `{request: 0s}` turns the limit off on Envoy Gateway.
+  timeouts:
+    request: 0s
+
+networkPolicy:
+  # -- Create a NetworkPolicy that only lets `networkPolicy.from` and pods with the label `<full name>-client: "true"` reach the server. Outgoing traffic (database, LLM provider) is not restricted.
+  enabled: false
+  # -- Allowed sources (NetworkPolicy `from` entries), e.g. your agents' namespace or your ingress controller. Empty: only pods with the client label.
+  from: []
+
+serviceAccount:
+  # -- Create a ServiceAccount.
+  create: true
+  # -- Name. Empty: the full name.
+  name: ""
+  # -- Annotations, e.g. a cloud IAM role.
+  annotations: {}
+  # -- Mount the ServiceAccount token. The server doesn't need it.
+  automountServiceAccountToken: false
+
+# -- Pod annotations.
+podAnnotations: {}
+# -- Pod labels.
+podLabels: {}
+
+# -- Pod security context. The image runs as root; the chart runs it as UID 10001 instead.
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  seccompProfile:
+    type: RuntimeDefault
+
+# -- Container security context.
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: [ALL]
+
+# -- Resources. The server uses about 210 MiB when idle.
+resources:
+  requests:
+    cpu: 100m
+    memory: 384Mi
+  limits:
+    memory: 1Gi
+
+# -- Seconds a stopping pod keeps running before it gets SIGTERM, so the episodes still queued in the pod can be processed. The server cancels the queue on SIGTERM, which loses those episodes.
+preStopSleepSeconds: 30
+# -- Seconds a stopping pod has in total. Must be greater than `preStopSleepSeconds`.
+terminationGracePeriodSeconds: 45
+
+probes:
+  # -- Startup probe failures (every 2 s) before the pod is restarted. The server answers once it has connected to the database and built its indices.
+  startupFailureThreshold: 60
+  # -- Liveness probe failures (every 10 s) before the pod is restarted.
+  livenessFailureThreshold: 3
+
+# -- Node selector.
+nodeSelector: {}
+# -- Tolerations.
+tolerations: []
+# -- Affinity.
+affinity: {}
+
+tests:
+  # -- Render the `helm test` pod: opens an MCP session and checks that the server reaches the database (`get_status` tool).
+  enabled: true

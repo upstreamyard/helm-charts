@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "nameOverride": { "type": "string" },
+    "fullnameOverride": { "type": "string" },
+    "image": {
+      "type": "object",
+      "properties": {
+        "repository": { "type": "string", "minLength": 1 },
+        "tag": { "type": "string" },
+        "pullPolicy": { "enum": ["Always", "IfNotPresent", "Never"] }
+      }
+    },
+    "imagePullSecrets": { "type": "array" },
+    "replicaCount": { "type": "integer", "minimum": 0 },
+    "database": {
+      "type": "object",
+      "properties": {
+        "provider": { "enum": ["falkordb", "neo4j"] },
+        "falkordb": {
+          "type": "object",
+          "properties": {
+            "uri": { "type": "string" },
+            "username": { "type": "string" },
+            "password": { "type": "string" },
+            "existingSecret": { "type": "string" },
+            "existingSecretKey": { "type": "string", "minLength": 1 },
+            "database": { "type": "string", "minLength": 1 }
+          }
+        },
+        "neo4j": {
+          "type": "object",
+          "properties": {
+            "uri": { "type": "string", "pattern": "^((bolt|neo4j)(\\+s|\\+ssc)?://.+)?$" },
+            "username": { "type": "string", "minLength": 1 },
+            "password": { "type": "string" },
+            "existingSecret": { "type": "string" },
+            "existingSecretKey": { "type": "string", "minLength": 1 },
+            "database": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "apiKeys": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+      "additionalProperties": { "type": ["string", "number"] }
+    },
+    "existingApiKeysSecret": { "type": "string" },
+    "config": {
+      "type": "object",
+      "properties": {
+        "llm": {
+          "type": "object",
+          "properties": {
+            "provider": { "enum": ["openai", "azure_openai", "anthropic", "gemini", "groq"] },
+            "model": { "type": "string", "minLength": 1 },
+            "max_tokens": { "type": "integer", "minimum": 1 },
+            "structured_output_mode": { "enum": ["json_schema", "json_object"] }
+          }
+        },
+        "embedder": {
+          "type": "object",
+          "properties": {
+            "provider": { "enum": ["openai", "azure_openai", "gemini", "voyage"] },
+            "model": { "type": "string", "minLength": 1 },
+            "dimensions": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "graphiti": {
+          "type": "object",
+          "properties": {
+            "group_id": { "type": "string", "minLength": 1 },
+            "user_id": { "type": "string" },
+            "episode_id_prefix": { "type": "string" },
+            "entity_types": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["name", "description"],
+                "properties": { "name": { "type": "string" }, "description": { "type": "string" } }
+              }
+            },
+            "edge_types": { "type": "array" },
+            "edge_type_map": { "type": "array" }
+          }
+        }
+      }
+    },
+    "semaphoreLimit": { "type": "integer", "minimum": 1 },
+    "extraEnv": { "type": "array" },
+    "extraEnvFrom": { "type": "array" },
+    "extraVolumes": { "type": "array" },
+    "extraVolumeMounts": { "type": "array" },
+    "service": {
+      "type": "object",
+      "properties": {
+        "type": { "enum": ["ClusterIP", "NodePort", "LoadBalancer"] },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "annotations": { "type": "object" }
+      }
+    },
+    "ingress": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "className": { "type": "string" },
+        "annotations": { "type": "object" },
+        "hosts": { "type": "array" },
+        "tls": { "type": "array" }
+      }
+    },
+    "httpRoute": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "annotations": { "type": "object" },
+        "parentRefs": { "type": "array" },
+        "hostnames": { "type": "array" },
+        "timeouts": { "type": "object" }
+      }
+    },
+    "networkPolicy": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "from": { "type": "array" }
+      }
+    },
+    "serviceAccount": {
+      "type": "object",
+      "properties": {
+        "create": { "type": "boolean" },
+        "name": { "type": "string" },
+        "annotations": { "type": "object" },
+        "automountServiceAccountToken": { "type": "boolean" }
+      }
+    },
+    "podAnnotations": { "type": "object" },
+    "podLabels": { "type": "object" },
+    "podSecurityContext": { "type": "object" },
+    "securityContext": { "type": "object" },
+    "resources": { "type": "object" },
+    "preStopSleepSeconds": { "type": "integer", "minimum": 0 },
+    "terminationGracePeriodSeconds": { "type": "integer", "minimum": 1 },
+    "probes": {
+      "type": "object",
+      "properties": {
+        "startupFailureThreshold": { "type": "integer", "minimum": 1 },
+        "livenessFailureThreshold": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "nodeSelector": { "type": "object" },
+    "tolerations": { "type": "array" },
+    "affinity": { "type": "object" },
+    "tests": {
+      "type": "object",
+      "properties": { "enabled": { "type": "boolean" } }
+    }
+  }
+}

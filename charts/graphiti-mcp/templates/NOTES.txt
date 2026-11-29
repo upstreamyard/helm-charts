@@ -1,0 +1,33 @@
+{{- $url := printf "http://%s.%s.svc:%v/mcp" (include "graphiti-mcp.fullname" .) .Release.Namespace .Values.service.port }}
+Graphiti MCP server {{ .Chart.AppVersion }} ({{ include "graphiti-mcp.image" . }}) is starting, with {{ .Values.database.provider }} and
+LLM {{ .Values.config.llm.provider }} / {{ .Values.config.llm.model }}, embedder {{ .Values.config.embedder.provider }} / {{ .Values.config.embedder.model }}.
+
+MCP endpoint (streamable HTTP) for clients in the cluster:
+
+  {{ $url }}
+
+From your machine:
+
+  kubectl port-forward -n {{ .Release.Namespace }} svc/{{ include "graphiti-mcp.fullname" . }} 8000:{{ .Values.service.port }}
+  then add http://localhost:8000/mcp to your MCP client as a streamable HTTP (not SSE) server.
+
+Check that the server reaches the database:
+
+  helm test {{ .Release.Name }} -n {{ .Release.Namespace }}
+
+WARNING: the Graphiti MCP server has no authentication. Anyone who reaches the Service can read every
+group's memory and delete it (clear_graph, delete_episode).
+{{- if not .Values.networkPolicy.enabled }} Restrict access with networkPolicy.enabled=true{{ if or .Values.ingress.enabled .Values.httpRoute.enabled }} and{{ else }}.{{ end }}
+{{- end }}
+{{- if or .Values.ingress.enabled .Values.httpRoute.enabled }}
+Your {{ ternary "Ingress" "HTTPRoute" .Values.ingress.enabled }} exposes the server: put authentication in front of it (e.g. oauth2-proxy or your gateway's auth).
+{{- end }}
+{{- if and (not .Values.apiKeys) (not .Values.existingApiKeysSecret) (not .Values.extraEnvFrom) (not .Values.extraEnv) }}
+
+No API keys are set (apiKeys or existingApiKeysSecret). The server stops with "Missing credentials" unless
+the provider needs no key (e.g. a local OpenAI-compatible server: set apiKeys.OPENAI_API_KEY to any value).
+{{- end }}
+{{- if eq (int .Values.replicaCount) 0 }}
+
+replicaCount is 0: the server is stopped.
+{{- end }}

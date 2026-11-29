@@ -1,0 +1,10 @@
+{{- include "graphiti-mcp.validate" . }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "graphiti-mcp.fullname" . }}
+  labels:
+    {{- include "graphiti-mcp.labels" . | nindent 4 }}
+data:
+  config.yaml: |
+    {{- include "graphiti-mcp.configYaml" . | nindent 4 }}
