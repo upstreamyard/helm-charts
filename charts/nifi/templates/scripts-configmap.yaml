@@ -1,0 +1,167 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "nifi.fullname" . }}-scripts
+  labels:
+    {{- include "nifi.labels" . | nindent 4 }}
+data:
+  nifi.sh: |
+    #!/bin/sh
+    # Start, probe and decommission a NiFi node (upstreamyard NiFi chart).
+    #   init      (init container) copy the image's default conf into the writable conf volume
+    #   start     apply the chart's settings, then run NiFi in the foreground
+    #   ready     readiness: the node is connected to the cluster
+    #   live      liveness: NiFi's management server answers
+    #   prestop   on scale-down: offload this node's data and leave the cluster
+    set -eu
+    NIFI_HOME=/opt/nifi/nifi-current
+    CONF=$NIFI_HOME/conf
+    MGMT=http://127.0.0.1:52020
+
+    log() { echo "[nifi-chart] $*"; }
+
+    # Replace ${VAR} with the environment variable VAR in file $1 (in place).
+    expand_env() {
+      awk '{
+        line = $0; out = ""
+        while (match(line, /\$\{[A-Za-z_][A-Za-z0-9_]*\}/)) {
+          out = out substr(line, 1, RSTART - 1) ENVIRON[substr(line, RSTART + 2, RLENGTH - 3)]
+          line = substr(line, RSTART + RLENGTH)
+        }
+        print out line
+      }' "$1" > "$1.tmp" && mv "$1.tmp" "$1"
+    }
+
+    # Set every key=value of file $2 in properties file $1: replace the key's line, or append it.
+    apply_props() {
+      awk '
+        FNR == NR {
+          if ($0 ~ /^[ \t]*(#|$)/) next
+          i = index($0, "="); k = substr($0, 1, i - 1)
+          if (!(k in v)) order[++n] = k
+          v[k] = substr($0, i + 1); next
+        }
+        {
+          i = index($0, "=")
+          if (i > 1 && substr($0, 1, 1) != "#") {
+            k = substr($0, 1, i - 1)
+            if (k in v) { if (!(k in seen)) print k "=" v[k]; seen[k] = 1; next }
+          }
+          print
+        }
+        END { for (j = 1; j <= n; j++) if (!(order[j] in seen)) print order[j] "=" v[order[j]] }
+      ' "$2" "$1" > "$1.tmp" && mv "$1.tmp" "$1"
+    }
+
+    # spec.replicas of the StatefulSet, empty if it can't be read (or no longer exists).
+    sts_replicas() {
+      sa=/var/run/secrets/kubernetes.io/serviceaccount
+      curl -s --max-time 5 --cacert "$sa/ca.crt" -H "Authorization: Bearer $(cat "$sa/token")" \
+        "https://$KUBERNETES_SERVICE_HOST:$KUBERNETES_SERVICE_PORT/apis/apps/v1/namespaces/$POD_NAMESPACE/statefulsets/$STATEFULSET" |
+        jq -r '.spec.replicas // empty' 2>/dev/null || true
+    }
+
+    init() {
+      cp -R "$NIFI_HOME/conf/." /conf-out/
+    }
+
+    start() {
+      export NODE_FQDN="$POD_NAME.$HEADLESS_SERVICE.$POD_NAMESPACE.svc.$CLUSTER_DOMAIN"
+      log "node $NODE_FQDN"
+
+      # The conf volume starts from the image's defaults (init container) on every pod start.
+      for f in authorizers.xml login-identity-providers.xml state-management.xml; do
+        cp "/chart-config/$f" "$CONF/$f"
+        expand_env "$CONF/$f"
+      done
+      # Listen on every interface (lo too, for kubectl port-forward), while nifi.web.https.host stays
+      # the node's DNS name, the address the other nodes use. An empty host would bind everything but
+      # make the node announce itself as "localhost".
+      : > "$CONF/chart.properties"
+      for dev in /sys/class/net/*; do
+        dev=${dev##*/}
+        echo "nifi.web.https.network.interface.$dev=$dev" >> "$CONF/chart.properties"
+      done
+      # The flow election at cluster start ends once this many nodes voted. Read from the
+      # StatefulSet, so a scale (helm or kubectl) needs no change to the pods.
+      replicas=$(sts_replicas)
+      case $replicas in ''|*[!0-9]*) ;; *) echo "nifi.cluster.flow.election.max.candidates=$replicas" >> "$CONF/chart.properties" ;; esac
+      cat /chart-config/nifi.properties >> "$CONF/chart.properties"
+      expand_env "$CONF/chart.properties"
+      apply_props "$CONF/nifi.properties" "$CONF/chart.properties"
+      rm -f "$CONF/chart.properties"
+
+      # bootstrap.conf: heap, graceful shutdown and extra JVM arguments.
+      {
+        echo "java.arg.2=-Xms$NIFI_HEAP"
+        echo "java.arg.3=-Xmx$NIFI_HEAP"
+        echo "graceful.shutdown.seconds=$GRACEFUL_SHUTDOWN_SECONDS"
+        i=0
+        for arg in ${NIFI_EXTRA_JAVA_ARGS:-}; do
+          i=$((i + 1)); echo "java.arg.chart$i=$arg"
+        done
+      } > "$CONF/chart-bootstrap.properties"
+      apply_props "$CONF/bootstrap.conf" "$CONF/chart-bootstrap.properties"
+      rm -f "$CONF/chart-bootstrap.properties"
+
+      # Cap the size of the log files on the pod's disk.
+      sed -i "s|<totalSizeCap>[^<]*</totalSizeCap>|<totalSizeCap>$LOG_TOTAL_SIZE_CAP</totalSizeCap>|" "$CONF/logback.xml"
+
+      mkdir -p /opt/nifi/data/flow /opt/nifi/data/conf /opt/nifi/data/state/local
+
+      if [ -n "${SINGLE_USER_USERNAME:-}" ]; then
+        # NiFi exits 0 even when it rejects the credentials, so check its output.
+        out=$("$NIFI_HOME/bin/nifi.sh" set-single-user-credentials "$SINGLE_USER_USERNAME" "$SINGLE_USER_PASSWORD" 2>&1 || true)
+        if echo "$out" | grep -q '^ERROR'; then
+          log "single-user credentials rejected: $(echo "$out" | grep '^ERROR')"
+          log "the username needs at least 4 characters, the password at least 12"
+          exit 1
+        fi
+        log "single-user login configured for $SINGLE_USER_USERNAME"
+      fi
+
+      touch "$NIFI_HOME/logs/nifi-app.log"
+      tail -n +1 -F "$NIFI_HOME/logs/nifi-app.log" &
+      tail_pid=$!
+
+      "$NIFI_HOME/bin/nifi.sh" run &
+      nifi_pid=$!
+      trap 'log "stopping NiFi"; "$NIFI_HOME/bin/nifi.sh" stop || true' TERM INT
+      set +e
+      wait "$nifi_pid"; rc=$?
+      while kill -0 "$nifi_pid" 2>/dev/null; do wait "$nifi_pid"; rc=$?; done
+      log "NiFi exited ($rc)"
+      kill "$tail_pid" 2>/dev/null
+      exit "$rc"
+    }
+
+    ready() {
+      curl -s --max-time 4 "$MGMT/health/cluster" | grep -qx 'Cluster Status: CONNECTED'
+    }
+
+    live() {
+      curl -s -o /dev/null --max-time 4 "$MGMT/health"
+    }
+
+    prestop() {
+      exec >/proc/1/fd/1 2>&1
+      [ "${DECOMMISSION_ON_SCALE_DOWN:-false}" = true ] || exit 0
+      ordinal=${POD_NAME##*-}
+      replicas=$(sts_replicas)
+      # A normal restart, rolling update or uninstall (StatefulSet gone): stop as usual.
+      case $replicas in ''|*[!0-9]*) exit 0 ;; esac
+      [ "$ordinal" -ge "$replicas" ] || exit 0
+
+      log "scale-down to $replicas node(s): decommissioning $POD_NAME (disconnect, offload, leave the cluster)"
+      curl -s --max-time 10 -X DELETE "$MGMT/health/cluster" || true
+      while :; do
+        status=$(curl -s --max-time 5 "$MGMT/health/cluster" || true)
+        case $status in
+          *"Decommission Status: COMPLETED"*) log "decommissioned"; break ;;
+          *"Decommission Status: FAILED"*) log "decommission failed: $status"; break ;;
+        esac
+        sleep 2
+      done
+    }
+
+    "$@"

@@ -1,0 +1,37 @@
+{{- if .Values.rbac.create }}
+# NiFi's Kubernetes clustering: leader election in Leases, cluster state in ConfigMaps. Reading the
+# StatefulSet tells a stopping node whether it is being removed by a scale-down.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "nifi.fullname" . }}
+  labels:
+    {{- include "nifi.labels" . | nindent 4 }}
+rules:
+  - apiGroups: ["coordination.k8s.io"]
+    resources: ["leases"]
+    # NiFi's Kubernetes client also patches Leases (NiFi's docs list only create, get, update).
+    verbs: ["create", "get", "update", "patch"]
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["create", "delete", "get", "list", "patch", "update"]
+  - apiGroups: ["apps"]
+    resources: ["statefulsets"]
+    resourceNames: [{{ include "nifi.fullname" . | quote }}]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "nifi.fullname" . }}
+  labels:
+    {{- include "nifi.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "nifi.fullname" . }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "nifi.serviceAccountName" . }}
+    namespace: {{ .Release.Namespace }}
+{{- end }}

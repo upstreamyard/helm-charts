@@ -1,0 +1,118 @@
+{{- $full := include "nifi.fullname" . }}
+{{- $dns := include "nifi.dnsNames" . | fromYamlArray }}
+{{- if eq .Values.tls.source "generated" }}
+{{- /*
+A CA and one certificate for all nodes. The CA is created once and kept; the node certificate is
+signed again only when its host names change (e.g. a new Ingress host).
+*/}}
+{{- $name := include "nifi.tlsSecretName" . }}
+{{- $dnsHash := $dns | join "," | sha256sum | trunc 16 }}
+{{- $old := lookup "v1" "Secret" .Release.Namespace $name }}
+{{- $oldData := dict }}
+{{- $oldHash := "" }}
+{{- if $old }}
+{{- $oldData = $old.data | default dict }}
+{{- $oldHash = index ($old.metadata.annotations | default dict) "nifi.upstreamyard.io/dns-names" | default "" }}
+{{- end }}
+{{- $ca := dict }}
+{{- if and (index $oldData "ca.crt") (index $oldData "ca.key") }}
+{{- $ca = buildCustomCert (index $oldData "ca.crt") (index $oldData "ca.key") }}
+{{- else }}
+{{- $ca = genCA (printf "%s-ca" $full) 3650 }}
+{{- end }}
+{{- $crt := "" }}{{ $key := "" }}
+{{- if and (index $oldData "ca.key") (eq $oldHash $dnsHash) (index $oldData "tls.crt") (index $oldData "tls.key") }}
+{{- $crt = index $oldData "tls.crt" | b64dec }}
+{{- $key = index $oldData "tls.key" | b64dec }}
+{{- else }}
+{{- $cert := genSignedCert (printf "%s-node" $full) nil $dns 3650 $ca }}
+{{- $crt = $cert.Cert }}{{ $key = $cert.Key }}
+{{- end }}
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "nifi.labels" . | nindent 4 }}
+  annotations:
+    nifi.upstreamyard.io/dns-names: {{ $dnsHash | quote }}
+type: kubernetes.io/tls
+data:
+  ca.crt: {{ $ca.Cert | b64enc | quote }}
+  ca.key: {{ $ca.Key | b64enc | quote }}
+  tls.crt: {{ $crt | b64enc | quote }}
+  tls.key: {{ $key | b64enc | quote }}
+{{- if .Values.metrics.enabled }}
+{{- /* Client certificate for Prometheus, signed by the same CA. */}}
+{{- $mName := include "nifi.metricsSecretName" . }}
+{{- $mOld := lookup "v1" "Secret" .Release.Namespace $mName }}
+{{- $mData := dict }}
+{{- if $mOld }}{{ $mData = $mOld.data | default dict }}{{ end }}
+{{- $mCrt := "" }}{{ $mKey := "" }}
+{{- if and (index $oldData "ca.key") (index $mData "tls.crt") (index $mData "tls.key") }}
+{{- $mCrt = index $mData "tls.crt" | b64dec }}{{ $mKey = index $mData "tls.key" | b64dec }}
+{{- else }}
+{{- $m := genSignedCert (printf "%s-metrics" $full) nil nil 3650 $ca }}
+{{- $mCrt = $m.Cert }}{{ $mKey = $m.Key }}
+{{- end }}
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ $mName }}
+  labels:
+    {{- include "nifi.labels" . | nindent 4 }}
+type: kubernetes.io/tls
+data:
+  ca.crt: {{ $ca.Cert | b64enc | quote }}
+  tls.crt: {{ $mCrt | b64enc | quote }}
+  tls.key: {{ $mKey | b64enc | quote }}
+{{- end }}
+{{- else if eq .Values.tls.source "certManager" }}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ $full }}
+  labels:
+    {{- include "nifi.labels" . | nindent 4 }}
+spec:
+  secretName: {{ include "nifi.tlsSecretName" . }}
+  commonName: {{ printf "%s-node" $full }}
+  dnsNames:
+    {{- toYaml $dns | nindent 4 }}
+  duration: {{ .Values.tls.certManager.duration }}
+  renewBefore: {{ .Values.tls.certManager.renewBefore }}
+  privateKey:
+    algorithm: RSA
+    size: 2048
+    encoding: PKCS8
+    rotationPolicy: Always
+  usages:
+    - server auth
+    - client auth
+  issuerRef:
+    {{- toYaml .Values.tls.certManager.issuerRef | nindent 4 }}
+{{- if .Values.metrics.enabled }}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ $full }}-metrics
+  labels:
+    {{- include "nifi.labels" . | nindent 4 }}
+spec:
+  secretName: {{ include "nifi.metricsSecretName" . }}
+  commonName: {{ printf "%s-metrics" $full }}
+  duration: {{ .Values.tls.certManager.duration }}
+  renewBefore: {{ .Values.tls.certManager.renewBefore }}
+  privateKey:
+    algorithm: RSA
+    size: 2048
+    encoding: PKCS8
+    rotationPolicy: Always
+  usages:
+    - client auth
+  issuerRef:
+    {{- toYaml .Values.tls.certManager.issuerRef | nindent 4 }}
+{{- end }}
+{{- end }}

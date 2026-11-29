@@ -1,0 +1,5 @@
+# Releases the nifi chart follows; read by .github/workflows/bump.yml (see scripts/bump-chart.sh).
+# Apache NiFi tags its releases rel/nifi-X.Y.Z.
+- project: apache/nifi
+  image: docker.io/apache/nifi
+  release_prefix: rel/nifi-

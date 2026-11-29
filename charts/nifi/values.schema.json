@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "replicaCount": { "type": "integer", "minimum": 1 },
+    "image": {
+      "type": "object",
+      "properties": {
+        "repository": { "type": "string", "minLength": 1 },
+        "tag": { "type": "string" },
+        "pullPolicy": { "type": "string", "enum": ["Always", "IfNotPresent", "Never"] }
+      }
+    },
+    "clusterDomain": { "type": "string", "minLength": 1 },
+    "nifi": {
+      "type": "object",
+      "properties": {
+        "heap": { "type": "string", "pattern": "^[0-9]+[kKmMgG]$" },
+        "extraJavaArgs": { "type": "array", "items": { "type": "string" } },
+        "properties": { "type": "object" },
+        "flowElectionMaxWait": { "type": "string" },
+        "gracefulShutdownSeconds": { "type": "integer", "minimum": 0 },
+        "python": { "type": "boolean" },
+        "sensitivePropsKey": {
+          "type": "object",
+          "properties": {
+            "value": { "type": "string" },
+            "existingSecret": { "type": "string" },
+            "existingSecretKey": { "type": "string" }
+          }
+        }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "properties": {
+        "mode": { "type": "string", "enum": ["singleUser", "oidc", "ldap"] },
+        "initialAdminIdentity": { "type": "string" },
+        "singleUser": { "type": "object" },
+        "oidc": {
+          "type": "object",
+          "properties": {
+            "truststoreStrategy": { "type": "string", "enum": ["JDK", "NIFI"] }
+          }
+        },
+        "ldap": {
+          "type": "object",
+          "properties": {
+            "authenticationStrategy": { "type": "string", "enum": ["ANONYMOUS", "SIMPLE", "LDAPS", "START_TLS"] },
+            "identityStrategy": { "type": "string", "enum": ["USE_USERNAME", "USE_DN"] },
+            "referralStrategy": { "type": "string", "enum": ["FOLLOW", "IGNORE", "THROW"] }
+          }
+        },
+        "authorizersXml": { "type": "string" },
+        "loginIdentityProvidersXml": { "type": "string" }
+      }
+    },
+    "tls": {
+      "type": "object",
+      "properties": {
+        "source": { "type": "string", "enum": ["generated", "certManager", "existingSecret"] },
+        "existingSecret": { "type": "string" },
+        "nodeIdentity": { "type": "string" },
+        "extraDnsNames": { "type": "array", "items": { "type": "string" } },
+        "certManager": { "type": "object" }
+      }
+    },
+    "decommissionOnScaleDown": { "type": "boolean" },
+    "ports": {
+      "type": "object",
+      "properties": {
+        "https": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "cluster": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "loadBalance": { "type": "integer", "minimum": 1, "maximum": 65535 }
+      }
+    },
+    "service": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["ClusterIP", "NodePort", "LoadBalancer"] },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "sessionAffinity": { "type": "string", "enum": ["", "None", "ClientIP"] }
+      }
+    },
+    "ingress": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "hosts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["host"],
+            "properties": {
+              "host": { "type": "string", "minLength": 1 },
+              "path": { "type": "string" },
+              "pathType": { "type": "string", "enum": ["Prefix", "Exact", "ImplementationSpecific"] }
+            }
+          }
+        },
+        "tls": { "type": "array" }
+      }
+    },
+    "persistence": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "size": { "type": "string" },
+        "retentionPolicy": {
+          "type": "object",
+          "properties": {
+            "whenScaled": { "type": "string", "enum": ["Retain", "Delete"] },
+            "whenDeleted": { "type": "string", "enum": ["Retain", "Delete"] }
+          }
+        }
+      }
+    },
+    "logs": {
+      "type": "object",
+      "properties": {
+        "totalSizeCap": { "type": "string", "pattern": "^[0-9]+(KB|MB|GB)$" }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "clientCertSecret": { "type": "string" },
+        "serviceMonitor": { "type": "object" }
+      }
+    },
+    "podAntiAffinityPreset": { "type": "string", "enum": ["soft", "hard", "none"] },
+    "terminationGracePeriodSeconds": { "type": "integer", "minimum": 0 },
+    "extraEnv": { "type": "array" },
+    "extraEnvFrom": { "type": "array" },
+    "extraVolumes": { "type": "array" },
+    "extraVolumeMounts": { "type": "array" },
+    "extraInitContainers": { "type": "array" }
+  }
+}
