@@ -1,0 +1,13 @@
+# FalkorDB with a password, NetworkPolicy on. The API key is a placeholder: the test checks the
+# MCP session and the database connection, which need no LLM call.
+database:
+  provider: falkordb
+  falkordb:
+    uri: redis://falkordb.deps.svc:6379
+    password: ci-password
+apiKeys:
+  OPENAI_API_KEY: ci-placeholder
+networkPolicy:
+  enabled: true
+preStopSleepSeconds: 2
+terminationGracePeriodSeconds: 10

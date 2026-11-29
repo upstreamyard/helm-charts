@@ -1,0 +1,71 @@
+{{- if .Values.tests.enabled }}
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "graphiti-mcp.fullname" . }}-test
+  labels:
+    {{- include "graphiti-mcp.labels" . | nindent 4 }}
+    app.kubernetes.io/component: test
+    {{ include "graphiti-mcp.clientLabel" . }}: "true"
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  enableServiceLinks: false
+  {{- with .Values.imagePullSecrets }}
+  imagePullSecrets:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  securityContext:
+    {{- toYaml .Values.podSecurityContext | nindent 4 }}
+  containers:
+    - name: test
+      image: {{ include "graphiti-mcp.image" . }}
+      imagePullPolicy: {{ .Values.image.pullPolicy }}
+      env:
+        - name: BASE_URL
+          value: http://{{ include "graphiti-mcp.fullname" . }}:{{ .Values.service.port }}
+      command:
+        - /app/mcp/.venv/bin/python
+        - -c
+        - |
+          import json, os, sys, urllib.request
+          base = os.environ["BASE_URL"]
+          def check(name, ok):
+              print(("ok   " if ok else "FAIL ") + name)
+              if not ok:
+                  sys.exit(1)
+          def post(body, session=None):
+              req = urllib.request.Request(base + "/mcp", data=json.dumps(body).encode(), method="POST")
+              req.add_header("Content-Type", "application/json")
+              req.add_header("Accept", "application/json, text/event-stream")
+              if session:
+                  req.add_header("mcp-session-id", session)
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  text = r.read().decode()
+                  data = [l[6:] for l in text.splitlines() if l.startswith("data: ")]
+                  return r.headers.get("mcp-session-id"), json.loads(data[-1]) if data else None
+          with urllib.request.urlopen(base + "/health", timeout=10) as r:
+              check("/health", r.status == 200)
+          session, init = post({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
+              "protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "helm-test", "version": "1"}}})
+          check("MCP session opened (" + init["result"]["serverInfo"]["name"] + ")", bool(session))
+          post({"jsonrpc": "2.0", "method": "notifications/initialized"}, session)
+          _, tools = post({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}, session)
+          names = [t["name"] for t in tools["result"]["tools"]]
+          check("tools: " + ", ".join(names), "add_memory" in names and "search_nodes" in names)
+          _, status = post({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+                            "params": {"name": "get_status", "arguments": {}}}, session)
+          result = status["result"]["structuredContent"]
+          check("get_status: " + result["message"], result["status"] == "ok")
+      securityContext:
+        {{- toYaml .Values.securityContext | nindent 8 }}
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi
+        limits:
+          memory: 128Mi
+{{- end }}

@@ -1,0 +1,15 @@
+# Neo4j, Anthropic as LLM and OpenAI for embeddings (placeholder keys, no LLM call is made).
+database:
+  provider: neo4j
+  neo4j:
+    uri: bolt://neo4j.deps.svc:7687
+    password: ci-password
+config:
+  llm:
+    provider: anthropic
+    model: claude-haiku-5-5
+apiKeys:
+  ANTHROPIC_API_KEY: ci-placeholder
+  OPENAI_API_KEY: ci-placeholder
+preStopSleepSeconds: 2
+terminationGracePeriodSeconds: 10

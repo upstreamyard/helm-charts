@@ -1,0 +1,6 @@
+# Releases the graphiti-mcp chart follows; read by .github/workflows/bump.yml (see scripts/bump-chart.sh).
+# The repository also releases graphiti-core (vX.Y.Z); only the MCP server's mcp-vX.Y.Z releases count.
+- project: getzep/graphiti
+  image: docker.io/zepai/knowledge-graph-mcp
+  release_prefix: mcp-v
+  tag_suffix: -standalone

@@ -1,0 +1,43 @@
+apiVersion: v2
+name: graphiti-mcp
+description: Graphiti MCP server Helm chart for Kubernetes. Zep's open-source temporal knowledge graph memory for AI agents (Claude, Cursor, any MCP client) over streamable HTTP, on the official knowledge-graph-mcp image, with FalkorDB or Neo4j, OpenAI, Azure OpenAI, Anthropic, Gemini, Groq or any OpenAI-compatible LLM (vLLM, Ollama, LiteLLM), API keys in Secrets, non-root on a read-only filesystem, NetworkPolicy, Ingress or Gateway API and helm test. Community chart by upstreamyard, not an official Graphiti chart. Graphiti is licensed under Apache-2.0.
+type: application
+version: 0.1.0
+appVersion: "1.1.5"
+kubeVersion: ">=1.25.0-0"
+home: https://github.com/upstreamyard/helm-charts/tree/main/charts/graphiti-mcp
+icon: https://upstreamyard.github.io/helm-charts/logo.png
+sources:
+  - https://github.com/upstreamyard/helm-charts
+  - https://github.com/getzep/graphiti
+keywords:
+  - graphiti
+  - graphiti-mcp
+  - zep
+  - mcp
+  - mcp-server
+  - model-context-protocol
+  - agent-memory
+  - knowledge-graph
+  - graphrag
+  - falkordb
+  - neo4j
+maintainers:
+  - name: upstreamyard
+    url: https://github.com/upstreamyard
+annotations:
+  artifacthub.io/category: ai-machine-learning
+  artifacthub.io/license: Apache-2.0
+  artifacthub.io/prerelease: "false"
+  artifacthub.io/images: |
+    - name: knowledge-graph-mcp
+      image: zepai/knowledge-graph-mcp:1.1.5-standalone
+  artifacthub.io/links: |
+    - name: Graphiti
+      url: https://github.com/getzep/graphiti
+  artifacthub.io/signKey: |
+    fingerprint: 9B416F989B7E6C65F7F3BFAE7689688B20EC7813
+    url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
+  artifacthub.io/changes: |
+    - kind: added
+      description: First release of the Graphiti MCP server chart

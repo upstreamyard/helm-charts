@@ -1,0 +1,26 @@
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "graphiti-mcp.fullname" . }}
+  labels:
+    {{- include "graphiti-mcp.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "graphiti-mcp.serverSelectorLabels" . | nindent 6 }}
+  policyTypes:
+    - Ingress
+  ingress:
+    - ports:
+        - port: http
+          protocol: TCP
+      from:
+        # Pods in this namespace with this label (e.g. the helm test pod) may always connect.
+        - podSelector:
+            matchLabels:
+              {{ include "graphiti-mcp.clientLabel" . }}: "true"
+        {{- with .Values.networkPolicy.from }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+{{- end }}
