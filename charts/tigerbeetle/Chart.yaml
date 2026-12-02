@@ -2,8 +2,8 @@ apiVersion: v2
 name: tigerbeetle
 description: TigerBeetle Helm chart for Kubernetes. Fault-tolerant 3 or 6 replica TigerBeetle cluster (financial transactions database for double-entry accounting) on the official image, with safe replica recovery, non-root, Prometheus metrics and helm test. Community chart by upstreamyard, not an official TigerBeetle chart.
 type: application
-version: 0.1.5
-appVersion: "0.17.9"
+version: 0.1.6
+appVersion: "0.18.0"
 kubeVersion: ">=1.25.0-0"
 home: https://github.com/upstreamyard/helm-charts/tree/main/charts/tigerbeetle
 icon: https://upstreamyard.github.io/helm-charts/logo.png
@@ -30,7 +30,7 @@ annotations:
   artifacthub.io/prerelease: "false"
   artifacthub.io/images: |
     - name: tigerbeetle
-      image: ghcr.io/tigerbeetle/tigerbeetle:0.17.9
+      image: ghcr.io/tigerbeetle/tigerbeetle:0.18.0
   artifacthub.io/links: |
     - name: TigerBeetle
       url: https://github.com/tigerbeetle/tigerbeetle
@@ -39,4 +39,4 @@ annotations:
     url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
   artifacthub.io/changes: |
     - kind: changed
-      description: Make the contact block more visible in the README
+      description: Update tigerbeetle to 0.18.0
