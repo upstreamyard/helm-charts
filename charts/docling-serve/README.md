@@ -1,6 +1,6 @@
 # Docling Serve Helm chart: the Docling document conversion API on Kubernetes
 
-![Version: 0.1.10](https://img.shields.io/badge/Version-0.1.10-informational?style=flat-square) ![AppVersion: 1.40.0](https://img.shields.io/badge/AppVersion-1.40.0-informational?style=flat-square)
+![Version: 0.1.11](https://img.shields.io/badge/Version-0.1.11-informational?style=flat-square) ![AppVersion: 1.41.0](https://img.shields.io/badge/AppVersion-1.41.0-informational?style=flat-square)
 
 [![Running Docling Serve in production? Email an engineer](https://img.shields.io/badge/Running_Docling_Serve_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=Docling%20Serve%20Helm%20chart%3A%20&body=What%20we%20run%20Docling%20Serve%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
 
