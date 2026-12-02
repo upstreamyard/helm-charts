@@ -2,8 +2,8 @@ apiVersion: v2
 name: krakend
 description: KrakenD Helm chart for Kubernetes. KrakenD 3 Community Edition API gateway on the official image, with flexible configuration (templates, settings, secrets from environment variables), config linting before rollout, zero-downtime rolling upgrades, Prometheus metrics, TLS, HPA, Gateway API HTTPRoute and a non-root, read-only default. Community chart by upstreamyard, not an official KrakenD chart.
 type: application
-version: 0.1.1
-appVersion: "3.0.5"
+version: 0.1.2
+appVersion: "3.0.6"
 kubeVersion: ">=1.25.0-0"
 home: https://github.com/upstreamyard/helm-charts/tree/main/charts/krakend
 icon: https://upstreamyard.github.io/helm-charts/logo.png
@@ -31,7 +31,7 @@ annotations:
   artifacthub.io/prerelease: "false"
   artifacthub.io/images: |
     - name: krakend
-      image: library/krakend:3.0.5
+      image: library/krakend:3.0.6
   artifacthub.io/links: |
     - name: KrakenD
       url: https://github.com/krakend/krakend-ce
@@ -40,4 +40,4 @@ annotations:
     url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
   artifacthub.io/changes: |
     - kind: changed
-      description: Make the contact block more visible in the README
+      description: Update krakend to 3.0.6
