@@ -3748,6 +3748,55 @@ entries:
       artifacthub.io/category: database
       artifacthub.io/changes: |
         - kind: changed
+          description: Update dolt-sql-server to 2.7.9
+      artifacthub.io/images: |
+        - name: dolt-sql-server
+          image: dolthub/dolt-sql-server:2.7.9
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Dolt
+          url: https://github.com/dolthub/dolt
+      artifacthub.io/prerelease: "false"
+      artifacthub.io/signKey: |
+        fingerprint: 9B416F989B7E6C65F7F3BFAE7689688B20EC7813
+        url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
+    apiVersion: v2
+    appVersion: 2.7.9
+    created: "2026-12-03T05:43:00.438161865Z"
+    description: Dolt Helm chart for Kubernetes. The version-controlled, MySQL-compatible
+      SQL database (branch, merge, diff and clone your data like Git) with high availability
+      through primary/standby replication, failover, Prometheus metrics and generated
+      passwords. Community chart by upstreamyard, not an official Dolt chart.
+    digest: 25207906edd9cb903a3b9dc6e28626ca55875462c849b7bcb3f39272fe61296b
+    home: https://github.com/upstreamyard/helm-charts/tree/main/charts/dolt
+    icon: https://upstreamyard.github.io/helm-charts/logo.png
+    keywords:
+    - dolt
+    - dolthub
+    - dolt-sql-server
+    - database
+    - sql
+    - mysql
+    - version-control
+    - git-for-data
+    - replication
+    - high-availability
+    kubeVersion: '>=1.27.0-0'
+    maintainers:
+    - name: upstreamyard
+      url: https://github.com/upstreamyard
+    name: dolt
+    sources:
+    - https://github.com/upstreamyard/helm-charts
+    - https://github.com/dolthub/dolt
+    type: application
+    urls:
+    - https://github.com/upstreamyard/helm-charts/releases/download/dolt-0.1.17/dolt-0.1.17.tgz
+    version: 0.1.17
+  - annotations:
+      artifacthub.io/category: database
+      artifacthub.io/changes: |
+        - kind: changed
           description: Update dolt-sql-server to 2.7.8
       artifacthub.io/images: |
         - name: dolt-sql-server
@@ -8013,6 +8062,60 @@ entries:
       artifacthub.io/category: networking
       artifacthub.io/changes: |
         - kind: changed
+          description: Update plano to 0.4.40
+      artifacthub.io/images: |
+        - name: plano
+          image: katanemo/plano:0.4.40
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Plano
+          url: https://github.com/katanemo/plano
+      artifacthub.io/prerelease: "false"
+      artifacthub.io/signKey: |
+        fingerprint: 9B416F989B7E6C65F7F3BFAE7689688B20EC7813
+        url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
+    apiVersion: v2
+    appVersion: 0.4.40
+    created: "2026-12-03T05:43:00.577763251Z"
+    description: Plano Helm chart for Kubernetes. Plano (formerly archgw) is an AI
+      gateway and LLM proxy built on Envoy, with one OpenAI-compatible API for OpenAI,
+      Anthropic, Gemini, Amazon Bedrock, Azure OpenAI, Ollama and other providers,
+      plus model routing, guardrails and agent orchestration. Runs the official image
+      as non-root on a read-only filesystem without internet access at startup, keeps
+      provider API keys away from the Envoy admin API, scales out with PostgreSQL
+      conversation state and a Redis session cache, and ships Prometheus metrics,
+      NetworkPolicy and helm test. Community chart by upstreamyard, not an official
+      Plano chart.
+    digest: bc3325d27eee38add26301ac4fe0b7f1f2b5f2f4d0479ba7481becd03b06a270
+    home: https://github.com/upstreamyard/helm-charts/tree/main/charts/plano
+    icon: https://upstreamyard.github.io/helm-charts/logo.png
+    keywords:
+    - plano
+    - archgw
+    - ai-proxy
+    - ai-gateway
+    - llm-gateway
+    - llm-proxy
+    - llm-router
+    - openai-compatible
+    - envoy
+    - agents
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - name: upstreamyard
+      url: https://github.com/upstreamyard
+    name: plano
+    sources:
+    - https://github.com/upstreamyard/helm-charts
+    - https://github.com/katanemo/plano
+    type: application
+    urls:
+    - https://github.com/upstreamyard/helm-charts/releases/download/plano-0.1.7/plano-0.1.7.tgz
+    version: 0.1.7
+  - annotations:
+      artifacthub.io/category: networking
+      artifacthub.io/changes: |
+        - kind: changed
           description: Make the contact block more visible in the README
       artifacthub.io/images: |
         - name: plano
@@ -10777,4 +10880,4 @@ entries:
     urls:
     - https://github.com/upstreamyard/helm-charts/releases/download/xxl-job-0.1.0/xxl-job-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-03T05:41:52.972133574Z"
+generated: "2026-12-03T05:43:00.578254446Z"
