@@ -7611,6 +7611,57 @@ entries:
       artifacthub.io/category: networking
       artifacthub.io/changes: |
         - kind: changed
+          description: Update otari to 0.64.0
+      artifacthub.io/images: |
+        - name: otari
+          image: mzdotai/otari:0.64.0
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Otari
+          url: https://github.com/mozilla-ai/otari
+      artifacthub.io/prerelease: "false"
+      artifacthub.io/signKey: |
+        fingerprint: 9B416F989B7E6C65F7F3BFAE7689688B20EC7813
+        url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
+    apiVersion: v2
+    appVersion: 0.64.0
+    created: "2026-12-04T06:28:50.311540203Z"
+    description: Otari Helm chart for Kubernetes. Mozilla.ai's open-source, self-hosted
+      AI gateway and LLM proxy (one OpenAI-compatible endpoint for 40+ providers,
+      virtual API keys, budgets, rate limits, usage tracking) on the official image,
+      with PostgreSQL migrations, multiple replicas, Redis rate limits, S3 file storage,
+      Prometheus metrics and generated secrets. Community chart by upstreamyard, not
+      an official Otari chart.
+    digest: 34b8ad22d790e4e747bffde5495c9a47cba22377760fdb5222f6d19d89b11650
+    home: https://github.com/upstreamyard/helm-charts/tree/main/charts/otari
+    icon: https://upstreamyard.github.io/helm-charts/logo.png
+    keywords:
+    - otari
+    - mozilla-ai
+    - ai-gateway
+    - llm-gateway
+    - llm-proxy
+    - openai-compatible
+    - virtual-keys
+    - llm-budgets
+    - rate-limiting
+    - llm-cost-tracking
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - name: upstreamyard
+      url: https://github.com/upstreamyard
+    name: otari
+    sources:
+    - https://github.com/upstreamyard/helm-charts
+    - https://github.com/mozilla-ai/otari
+    type: application
+    urls:
+    - https://github.com/upstreamyard/helm-charts/releases/download/otari-0.1.4/otari-0.1.4.tgz
+    version: 0.1.4
+  - annotations:
+      artifacthub.io/category: networking
+      artifacthub.io/changes: |
+        - kind: changed
           description: Update otari to 0.62.0
       artifacthub.io/images: |
         - name: otari
@@ -11111,4 +11162,4 @@ entries:
     urls:
     - https://github.com/upstreamyard/helm-charts/releases/download/xxl-job-0.1.0/xxl-job-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-04T06:27:06.623344051Z"
+generated: "2026-12-04T06:28:50.311820823Z"
