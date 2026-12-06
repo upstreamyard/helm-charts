@@ -1,6 +1,6 @@
 # ShardingSphere-Proxy Helm chart
 
-![Version: 0.1.5](https://img.shields.io/badge/Version-0.1.5-informational?style=flat-square) ![AppVersion: 5.5.3](https://img.shields.io/badge/AppVersion-5.5.3-informational?style=flat-square)
+![Version: 0.1.6](https://img.shields.io/badge/Version-0.1.6-informational?style=flat-square) ![AppVersion: 5.5.3](https://img.shields.io/badge/AppVersion-5.5.3-informational?style=flat-square)
 
 [![Running ShardingSphere-Proxy in production? Email an engineer](https://img.shields.io/badge/Running_ShardingSphere--Proxy_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](https://upstreamyard.com/)
 
