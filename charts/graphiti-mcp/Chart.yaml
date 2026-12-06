@@ -2,7 +2,7 @@ apiVersion: v2
 name: graphiti-mcp
 description: Graphiti MCP server Helm chart for Kubernetes. Zep's open-source temporal knowledge graph memory for AI agents (Claude, Cursor, any MCP client) over streamable HTTP, on the official knowledge-graph-mcp image, with FalkorDB or Neo4j, OpenAI, Azure OpenAI, Anthropic, Gemini, Groq or any OpenAI-compatible LLM (vLLM, Ollama, LiteLLM), API keys in Secrets, non-root on a read-only filesystem, NetworkPolicy, Ingress or Gateway API and helm test. Community chart by upstreamyard, not an official Graphiti chart. Graphiti is licensed under Apache-2.0.
 type: application
-version: 0.1.1
+version: 0.1.2
 appVersion: "1.1.5"
 kubeVersion: ">=1.25.0-0"
 home: https://github.com/upstreamyard/helm-charts/tree/main/charts/graphiti-mcp
@@ -40,4 +40,4 @@ annotations:
     url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
   artifacthub.io/changes: |
     - kind: changed
-      description: Make the contact block more visible in the README
+      description: Make the contact button in the README work on Artifact Hub
