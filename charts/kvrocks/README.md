@@ -2,7 +2,7 @@
 
 ![Version: 0.1.5](https://img.shields.io/badge/Version-0.1.5-informational?style=flat-square) ![AppVersion: 2.17.0](https://img.shields.io/badge/AppVersion-2.17.0-informational?style=flat-square)
 
-[![Running Kvrocks in production? Email an engineer](https://img.shields.io/badge/Running_Kvrocks_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=Kvrocks%20Helm%20chart%3A%20&body=What%20we%20run%20Kvrocks%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+[![Running Kvrocks in production? Email an engineer](https://img.shields.io/badge/Running_Kvrocks_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](https://upstreamyard.com/)
 
 **Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Kvrocks%20Helm%20chart%3A%20)**
 
