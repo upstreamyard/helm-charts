@@ -1,6 +1,6 @@
 # Saleor Helm chart
 
-![Version: 0.1.17](https://img.shields.io/badge/Version-0.1.17-informational?style=flat-square) ![AppVersion: 3.23.51](https://img.shields.io/badge/AppVersion-3.23.51-informational?style=flat-square)
+![Version: 0.1.18](https://img.shields.io/badge/Version-0.1.18-informational?style=flat-square) ![AppVersion: 3.23.51](https://img.shields.io/badge/AppVersion-3.23.51-informational?style=flat-square)
 
 [![Running Saleor in production? Email an engineer](https://img.shields.io/badge/Running_Saleor_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](https://upstreamyard.com/)
 
@@ -181,7 +181,7 @@ Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm
 | dashboard.enabled | bool | `true` | Deploy the Saleor dashboard (the admin UI, a static web app). |
 | dashboard.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | dashboard.image.repository | string | `"ghcr.io/saleor/saleor-dashboard"` | Dashboard image repository. |
-| dashboard.image.tag | string | `"3.23.46"` | Dashboard image tag. Released separately from the API; keep its minor version equal to the API's. |
+| dashboard.image.tag | string | `"3.23.47"` | Dashboard image tag. Released separately from the API; keep its minor version equal to the API's. |
 | dashboard.ingress.annotations | object | `{}` | Ingress annotations. |
 | dashboard.ingress.className | string | `""` | Ingress class name. |
 | dashboard.ingress.enabled | bool | `false` | Create an Ingress for the dashboard. It is served under `/dashboard/`. |
