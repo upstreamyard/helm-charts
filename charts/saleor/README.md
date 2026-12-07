@@ -1,6 +1,6 @@
 # Saleor Helm chart
 
-![Version: 0.1.17](https://img.shields.io/badge/Version-0.1.17-informational?style=flat-square) ![AppVersion: 3.23.51](https://img.shields.io/badge/AppVersion-3.23.51-informational?style=flat-square)
+![Version: 0.1.18](https://img.shields.io/badge/Version-0.1.18-informational?style=flat-square) ![AppVersion: 3.23.53](https://img.shields.io/badge/AppVersion-3.23.53-informational?style=flat-square)
 
 [![Running Saleor in production? Email an engineer](https://img.shields.io/badge/Running_Saleor_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](https://upstreamyard.com/)
 
