@@ -1,6 +1,6 @@
 # Parse Server Helm chart
 
-![Version: 0.1.10](https://img.shields.io/badge/Version-0.1.10-informational?style=flat-square) ![AppVersion: 9.11.0](https://img.shields.io/badge/AppVersion-9.11.0-informational?style=flat-square)
+![Version: 0.1.11](https://img.shields.io/badge/Version-0.1.11-informational?style=flat-square) ![AppVersion: 9.12.0](https://img.shields.io/badge/AppVersion-9.12.0-informational?style=flat-square)
 
 [![Running Parse Server in production? Email an engineer](https://img.shields.io/badge/Running_Parse_Server_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](https://upstreamyard.com/)
 
