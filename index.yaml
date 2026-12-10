@@ -12260,6 +12260,56 @@ entries:
       artifacthub.io/category: database
       artifacthub.io/changes: |
         - kind: changed
+          description: Update tigerbeetle to 0.18.1
+      artifacthub.io/images: |
+        - name: tigerbeetle
+          image: ghcr.io/tigerbeetle/tigerbeetle:0.18.1
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: TigerBeetle
+          url: https://github.com/tigerbeetle/tigerbeetle
+      artifacthub.io/prerelease: "false"
+      artifacthub.io/signKey: |
+        fingerprint: 9B416F989B7E6C65F7F3BFAE7689688B20EC7813
+        url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
+    apiVersion: v2
+    appVersion: 0.18.1
+    created: "2026-12-10T21:28:45.567533814Z"
+    description: TigerBeetle Helm chart for Kubernetes. Fault-tolerant 3 or 6 replica
+      TigerBeetle cluster (financial transactions database for double-entry accounting)
+      on the official image, with safe replica recovery, non-root, Prometheus metrics
+      and helm test. Community chart by upstreamyard, not an official TigerBeetle
+      chart.
+    digest: ec0eeb6c09cad343e6f5b54de81f1718bb92c14e50791c1ba3d5fb6738081c6c
+    home: https://github.com/upstreamyard/helm-charts/tree/main/charts/tigerbeetle
+    icon: https://upstreamyard.github.io/helm-charts/logo.png
+    keywords:
+    - tigerbeetle
+    - tigerbeetle-cluster
+    - financial-database
+    - ledger
+    - double-entry-accounting
+    - accounting
+    - payments
+    - oltp
+    - database
+    - high-availability
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - name: upstreamyard
+      url: https://github.com/upstreamyard
+    name: tigerbeetle
+    sources:
+    - https://github.com/upstreamyard/helm-charts
+    - https://github.com/tigerbeetle/tigerbeetle
+    type: application
+    urls:
+    - https://github.com/upstreamyard/helm-charts/releases/download/tigerbeetle-0.1.8/tigerbeetle-0.1.8.tgz
+    version: 0.1.8
+  - annotations:
+      artifacthub.io/category: database
+      artifacthub.io/changes: |
+        - kind: changed
           description: Make the contact button in the README work on Artifact Hub
       artifacthub.io/images: |
         - name: tigerbeetle
@@ -12949,4 +12999,4 @@ entries:
     urls:
     - https://github.com/upstreamyard/helm-charts/releases/download/xxl-job-0.1.0/xxl-job-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-09T19:34:12.315216356Z"
+generated: "2026-12-10T21:28:45.567932243Z"
