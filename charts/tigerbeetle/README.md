@@ -1,6 +1,6 @@
 # TigerBeetle Helm chart: a fault-tolerant TigerBeetle cluster on Kubernetes
 
-![Version: 0.1.7](https://img.shields.io/badge/Version-0.1.7-informational?style=flat-square) ![AppVersion: 0.18.0](https://img.shields.io/badge/AppVersion-0.18.0-informational?style=flat-square)
+![Version: 0.1.8](https://img.shields.io/badge/Version-0.1.8-informational?style=flat-square) ![AppVersion: 0.18.1](https://img.shields.io/badge/AppVersion-0.18.1-informational?style=flat-square)
 
 [![Running TigerBeetle in production? Email an engineer](https://img.shields.io/badge/Running_TigerBeetle_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](https://upstreamyard.com/)
 
@@ -120,7 +120,7 @@ kubectl get svc -l app.kubernetes.io/instance=tigerbeetle,app.kubernetes.io/comp
 Pass both to your client library (`cluster_id` and `replica_addresses`), or try the REPL that is part of the image:
 
 ```bash
-kubectl run tb-repl -i --rm --restart=Never --image=ghcr.io/tigerbeetle/tigerbeetle:0.18.0 \
+kubectl run tb-repl -i --rm --restart=Never --image=ghcr.io/tigerbeetle/tigerbeetle:0.18.1 \
   --overrides='{"spec":{"securityContext":{"seccompProfile":{"type":"Unconfined"}}}}' \
   -- repl --cluster=<cluster-id> --addresses=<addresses> \
   --command="create_accounts id=1 code=10 ledger=700"
