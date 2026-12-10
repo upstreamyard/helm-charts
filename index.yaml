@@ -1522,6 +1522,51 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: changed
+          description: Update conductor to 3.34.11
+      artifacthub.io/images: |
+        - name: conductor
+          image: upstreamyard/conductor:3.34.11
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Conductor project
+          url: https://github.com/conductor-oss/conductor
+        - name: Container image
+          url: https://github.com/upstreamyard/conductor
+      artifacthub.io/prerelease: "false"
+      artifacthub.io/signKey: |
+        fingerprint: 9B416F989B7E6C65F7F3BFAE7689688B20EC7813
+        url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
+    apiVersion: v2
+    appVersion: 3.34.11
+    created: "2026-12-10T21:30:53.352423148Z"
+    description: Conductor OSS, the open-source workflow orchestration engine originally
+      built at Netflix, with UI. Community chart by upstreamyard, not an official
+      Conductor chart.
+    digest: f05b104b152d0e8c36d01057bc0f6dbccc3ccde9569bff23dd32e12b662fca38
+    home: https://github.com/upstreamyard/helm-charts
+    icon: https://upstreamyard.github.io/helm-charts/logo.png
+    keywords:
+    - conductor
+    - workflow
+    - orchestration
+    - microservices
+    - netflix
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - name: upstreamyard
+      url: https://github.com/upstreamyard
+    name: conductor
+    sources:
+    - https://github.com/upstreamyard/helm-charts
+    - https://github.com/upstreamyard/conductor
+    - https://github.com/conductor-oss/conductor
+    type: application
+    urls:
+    - https://github.com/upstreamyard/helm-charts/releases/download/conductor-0.1.12/conductor-0.1.12.tgz
+    version: 0.1.12
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
           description: Make the contact button in the README work on Artifact Hub
       artifacthub.io/images: |
         - name: conductor
@@ -3622,6 +3667,58 @@ entries:
       artifacthub.io/category: ai-machine-learning
       artifacthub.io/changes: |
         - kind: changed
+          description: Update docling-serve-cpu to 1.42.0
+      artifacthub.io/images: |
+        - name: docling-serve-cpu
+          image: ghcr.io/docling-project/docling-serve-cpu:v1.42.0
+      artifacthub.io/license: MIT
+      artifacthub.io/links: |
+        - name: Docling Serve
+          url: https://github.com/docling-project/docling-serve
+        - name: Container images
+          url: https://github.com/docling-project/docling-serve#container-images
+      artifacthub.io/prerelease: "false"
+      artifacthub.io/signKey: |
+        fingerprint: 9B416F989B7E6C65F7F3BFAE7689688B20EC7813
+        url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
+    apiVersion: v2
+    appVersion: 1.42.0
+    created: "2026-12-10T21:30:53.635043568Z"
+    description: Docling Serve Helm chart for Kubernetes. Document conversion API
+      (PDF, DOCX, PPTX, HTML, images to Markdown and JSON) for RAG pipelines, with
+      API key auth by default, scalable RQ workers on Redis, KEDA queue autoscaling,
+      CPU and CUDA images and Prometheus metrics. Community chart by upstreamyard,
+      not an official Docling chart.
+    digest: 917992cba272a70f5ae9772bf6aa6ebcbf24830cd60245e7200d94135a13c16f
+    home: https://github.com/upstreamyard/helm-charts/tree/main/charts/docling-serve
+    icon: https://upstreamyard.github.io/helm-charts/logo.png
+    keywords:
+    - docling
+    - docling-serve
+    - document-conversion
+    - pdf
+    - pdf-to-markdown
+    - ocr
+    - rag
+    - document-parsing
+    - llm
+    - ai
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - name: upstreamyard
+      url: https://github.com/upstreamyard
+    name: docling-serve
+    sources:
+    - https://github.com/upstreamyard/helm-charts
+    - https://github.com/docling-project/docling-serve
+    type: application
+    urls:
+    - https://github.com/upstreamyard/helm-charts/releases/download/docling-serve-0.1.13/docling-serve-0.1.13.tgz
+    version: 0.1.13
+  - annotations:
+      artifacthub.io/category: ai-machine-learning
+      artifacthub.io/changes: |
+        - kind: changed
           description: Make the contact button in the README work on Artifact Hub
       artifacthub.io/images: |
         - name: docling-serve-cpu
@@ -4293,6 +4390,55 @@ entries:
     - https://github.com/upstreamyard/helm-charts/releases/download/docling-serve-0.1.0/docling-serve-0.1.0.tgz
     version: 0.1.0
   dolt:
+  - annotations:
+      artifacthub.io/category: database
+      artifacthub.io/changes: |
+        - kind: changed
+          description: Update dolt-sql-server to 2.8.2
+      artifacthub.io/images: |
+        - name: dolt-sql-server
+          image: dolthub/dolt-sql-server:2.8.2
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Dolt
+          url: https://github.com/dolthub/dolt
+      artifacthub.io/prerelease: "false"
+      artifacthub.io/signKey: |
+        fingerprint: 9B416F989B7E6C65F7F3BFAE7689688B20EC7813
+        url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
+    apiVersion: v2
+    appVersion: 2.8.2
+    created: "2026-12-10T21:30:53.89886773Z"
+    description: Dolt Helm chart for Kubernetes. The version-controlled, MySQL-compatible
+      SQL database (branch, merge, diff and clone your data like Git) with high availability
+      through primary/standby replication, failover, Prometheus metrics and generated
+      passwords. Community chart by upstreamyard, not an official Dolt chart.
+    digest: ac537b0ff9ddd3ee6477f0bf436983a0ba76d320e346e5c67ab3046a4294552e
+    home: https://github.com/upstreamyard/helm-charts/tree/main/charts/dolt
+    icon: https://upstreamyard.github.io/helm-charts/logo.png
+    keywords:
+    - dolt
+    - dolthub
+    - dolt-sql-server
+    - database
+    - sql
+    - mysql
+    - version-control
+    - git-for-data
+    - replication
+    - high-availability
+    kubeVersion: '>=1.27.0-0'
+    maintainers:
+    - name: upstreamyard
+      url: https://github.com/upstreamyard
+    name: dolt
+    sources:
+    - https://github.com/upstreamyard/helm-charts
+    - https://github.com/dolthub/dolt
+    type: application
+    urls:
+    - https://github.com/upstreamyard/helm-charts/releases/download/dolt-0.1.20/dolt-0.1.20.tgz
+    version: 0.1.20
   - annotations:
       artifacthub.io/category: database
       artifacthub.io/changes: |
@@ -6522,6 +6668,58 @@ entries:
     - https://github.com/upstreamyard/helm-charts/releases/download/graphiti-mcp-0.1.0/graphiti-mcp-0.1.0.tgz
     version: 0.1.0
   krakend:
+  - annotations:
+      artifacthub.io/category: networking
+      artifacthub.io/changes: |
+        - kind: changed
+          description: Update krakend to 3.0.7
+      artifacthub.io/images: |
+        - name: krakend
+          image: library/krakend:3.0.7
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: KrakenD
+          url: https://github.com/krakend/krakend-ce
+      artifacthub.io/prerelease: "false"
+      artifacthub.io/signKey: |
+        fingerprint: 9B416F989B7E6C65F7F3BFAE7689688B20EC7813
+        url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
+    apiVersion: v2
+    appVersion: 3.0.7
+    created: "2026-12-10T21:30:54.168599721Z"
+    description: KrakenD Helm chart for Kubernetes. KrakenD 3 Community Edition API
+      gateway on the official image, with flexible configuration (templates, settings,
+      secrets from environment variables), config linting before rollout, zero-downtime
+      rolling upgrades, Prometheus metrics, TLS, HPA, Gateway API HTTPRoute and a
+      non-root, read-only default. Community chart by upstreamyard, not an official
+      KrakenD chart.
+    digest: 16efb209b6023979e47fdca02f8c817916636951e6a5477f5ce519831ea96765
+    home: https://github.com/upstreamyard/helm-charts/tree/main/charts/krakend
+    icon: https://upstreamyard.github.io/helm-charts/logo.png
+    keywords:
+    - krakend
+    - krakend-ce
+    - api-gateway
+    - api-management
+    - gateway
+    - backend-for-frontend
+    - bff
+    - rate-limiting
+    - jwt
+    - reverse-proxy
+    - lura
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - name: upstreamyard
+      url: https://github.com/upstreamyard
+    name: krakend
+    sources:
+    - https://github.com/upstreamyard/helm-charts
+    - https://github.com/krakend/krakend-ce
+    type: application
+    urls:
+    - https://github.com/upstreamyard/helm-charts/releases/download/krakend-0.1.4/krakend-0.1.4.tgz
+    version: 0.1.4
   - annotations:
       artifacthub.io/category: networking
       artifacthub.io/changes: |
@@ -12999,4 +13197,4 @@ entries:
     urls:
     - https://github.com/upstreamyard/helm-charts/releases/download/xxl-job-0.1.0/xxl-job-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-10T21:28:45.567932243Z"
+generated: "2026-12-10T21:30:54.169409472Z"
