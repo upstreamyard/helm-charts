@@ -1,6 +1,6 @@
 # KrakenD Helm chart: the KrakenD API Gateway (Community Edition) on Kubernetes
 
-![Version: 0.1.3](https://img.shields.io/badge/Version-0.1.3-informational?style=flat-square) ![AppVersion: 3.0.6](https://img.shields.io/badge/AppVersion-3.0.6-informational?style=flat-square)
+![Version: 0.1.4](https://img.shields.io/badge/Version-0.1.4-informational?style=flat-square) ![AppVersion: 3.0.7](https://img.shields.io/badge/AppVersion-3.0.7-informational?style=flat-square)
 
 [![Running KrakenD in production? Email an engineer](https://img.shields.io/badge/Running_KrakenD_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](https://upstreamyard.com/)
 
@@ -197,7 +197,7 @@ ERROR linting the configuration file:	jsonschema validation failed with 'file://
 
 Without the lint, the same configuration ran without any rate limit. The route test also refuses conflicting routes, which make KrakenD panic. `lint.enabled=false` turns it off.
 
-For a security review of your configuration, run KrakenD's audit locally, e.g. `docker run --rm -v $PWD/krakend.json:/etc/krakend/krakend.json krakend:3.0.6 audit -c krakend.json`.
+For a security review of your configuration, run KrakenD's audit locally, e.g. `docker run --rm -v $PWD/krakend.json:/etc/krakend/krakend.json krakend:3.0.7 audit -c krakend.json`.
 
 ## Connecting clients
 
@@ -296,7 +296,7 @@ An idle KrakenD 3.0.5 pod uses about 16 MiB of memory and is ready a few seconds
 
 | `image.tag` | KrakenD | Configuration format |
 |---|---|---|
-| `3.0.x` (default 3.0.6) | Community Edition 3.0 | `"version": 4` |
+| `3.0.x` (default 3.0.7) | Community Edition 3.0 | `"version": 4` |
 
 KrakenD 2.x images use `"version": 3` and are not supported by this chart. To move a 2.x configuration to KrakenD 3: set `"version": 4`, replace `telemetry/opencensus` and `telemetry/influx` with `telemetry/opentelemetry`, drop `telemetry/metrics` (its port 8090 no longer exists), and remove plugins, which KrakenD CE 3 no longer supports. The lint shows what's left.
 
