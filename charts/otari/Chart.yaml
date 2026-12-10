@@ -2,8 +2,8 @@ apiVersion: v2
 name: otari
 description: Otari Helm chart for Kubernetes. Mozilla.ai's open-source, self-hosted AI gateway and LLM proxy (one OpenAI-compatible endpoint for 40+ providers, virtual API keys, budgets, rate limits, usage tracking) on the official image, with PostgreSQL migrations, multiple replicas, Redis rate limits, S3 file storage, Prometheus metrics and generated secrets. Community chart by upstreamyard, not an official Otari chart.
 type: application
-version: 0.1.8
-appVersion: "0.69.0"
+version: 0.1.9
+appVersion: "0.72.0"
 kubeVersion: ">=1.25.0-0"
 home: https://github.com/upstreamyard/helm-charts/tree/main/charts/otari
 icon: https://upstreamyard.github.io/helm-charts/logo.png
@@ -30,7 +30,7 @@ annotations:
   artifacthub.io/prerelease: "false"
   artifacthub.io/images: |
     - name: otari
-      image: mzdotai/otari:0.69.0
+      image: mzdotai/otari:0.72.0
   artifacthub.io/links: |
     - name: Otari
       url: https://github.com/mozilla-ai/otari
@@ -39,4 +39,4 @@ annotations:
     url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
   artifacthub.io/changes: |
     - kind: changed
-      description: Update otari to 0.69.0
+      description: Update otari to 0.72.0
