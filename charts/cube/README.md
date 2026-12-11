@@ -1,6 +1,6 @@
 # Cube Helm chart
 
-![Version: 0.1.23](https://img.shields.io/badge/Version-0.1.23-informational?style=flat-square) ![AppVersion: 1.8.38](https://img.shields.io/badge/AppVersion-1.8.38-informational?style=flat-square)
+![Version: 0.1.24](https://img.shields.io/badge/Version-0.1.24-informational?style=flat-square) ![AppVersion: 1.8.39](https://img.shields.io/badge/AppVersion-1.8.39-informational?style=flat-square)
 
 [![Running Cube in production? Email an engineer](https://img.shields.io/badge/Running_Cube_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](https://upstreamyard.com/)
 
