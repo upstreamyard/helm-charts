@@ -420,6 +420,50 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: changed
+          description: Update aegra to 0.14.0
+      artifacthub.io/images: |
+        - name: aegra
+          image: upstreamyard/aegra:0.14.0
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Aegra project
+          url: https://github.com/aegra/aegra
+        - name: Container image
+          url: https://github.com/upstreamyard/aegra
+      artifacthub.io/prerelease: "false"
+      artifacthub.io/signKey: |
+        fingerprint: 9B416F989B7E6C65F7F3BFAE7689688B20EC7813
+        url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
+    apiVersion: v2
+    appVersion: 0.14.0
+    created: "2026-12-16T01:41:12.251511284Z"
+    description: Aegra, the open-source self-hosted alternative to LangGraph Platform.
+      Community chart by upstreamyard, not an official Aegra chart.
+    digest: ca6b61c1335b5cea3d9fad61bd10b7f67ec1ceb602026a29b3857960f16efaec
+    home: https://github.com/upstreamyard/helm-charts
+    icon: https://upstreamyard.github.io/helm-charts/logo.png
+    keywords:
+    - aegra
+    - langgraph
+    - agents
+    - llm
+    - ai
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - name: upstreamyard
+      url: https://github.com/upstreamyard
+    name: aegra
+    sources:
+    - https://github.com/upstreamyard/helm-charts
+    - https://github.com/upstreamyard/aegra
+    - https://github.com/aegra/aegra
+    type: application
+    urls:
+    - https://github.com/upstreamyard/helm-charts/releases/download/aegra-0.1.16/aegra-0.1.16.tgz
+    version: 0.1.16
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
           description: Update aegra to 0.13.3
       artifacthub.io/images: |
         - name: aegra
@@ -6063,6 +6107,57 @@ entries:
     - https://github.com/upstreamyard/helm-charts/releases/download/electric-0.1.0/electric-0.1.0.tgz
     version: 0.1.0
   falkordb:
+  - annotations:
+      artifacthub.io/category: database
+      artifacthub.io/changes: |
+        - kind: changed
+          description: Update falkordb-server to 6.4.0
+      artifacthub.io/images: |
+        - name: falkordb-server
+          image: falkordb/falkordb-server:6.4.0
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: FalkorDB
+          url: https://github.com/FalkorDB/FalkorDB
+      artifacthub.io/prerelease: "false"
+      artifacthub.io/signKey: |
+        fingerprint: 9B416F989B7E6C65F7F3BFAE7689688B20EC7813
+        url: https://upstreamyard.github.io/helm-charts/pgp_keys.asc
+    apiVersion: v2
+    appVersion: 6.4.0
+    created: "2026-12-16T01:41:12.535173022Z"
+    description: FalkorDB Helm chart for Kubernetes. Graph database (openCypher, GraphRAG,
+      knowledge graphs for AI agents) on the official falkordb-server image, as a
+      single instance or highly available with replication and Redis Sentinel failover,
+      password auth by default, AOF persistence, non-root, Prometheus metrics and
+      helm test. Community chart by upstreamyard, not an official FalkorDB chart.
+      FalkorDB is licensed under SSPL-1.0.
+    digest: d7a39cda2c72b2268d9b8bde4d3d2308a2ad1a57b3f47bf1317e760eef521423
+    home: https://github.com/upstreamyard/helm-charts/tree/main/charts/falkordb
+    icon: https://upstreamyard.github.io/helm-charts/logo.png
+    keywords:
+    - falkordb
+    - graph-database
+    - graphdb
+    - cypher
+    - opencypher
+    - knowledge-graph
+    - graphrag
+    - redis-sentinel
+    - high-availability
+    - database
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - name: upstreamyard
+      url: https://github.com/upstreamyard
+    name: falkordb
+    sources:
+    - https://github.com/upstreamyard/helm-charts
+    - https://github.com/FalkorDB/FalkorDB
+    type: application
+    urls:
+    - https://github.com/upstreamyard/helm-charts/releases/download/falkordb-0.1.11/falkordb-0.1.11.tgz
+    version: 0.1.11
   - annotations:
       artifacthub.io/category: database
       artifacthub.io/changes: |
@@ -13767,4 +13862,4 @@ entries:
     urls:
     - https://github.com/upstreamyard/helm-charts/releases/download/xxl-job-0.1.0/xxl-job-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-16T01:39:14.779626322Z"
+generated: "2026-12-16T01:41:12.535491145Z"
