@@ -172,7 +172,7 @@ Issues with the chart: [open an issue here](https://github.com/upstreamyard/helm
 | livenessProbe | object | `{"httpGet":{"path":"/api/status","port":"http"},"periodSeconds":10,"timeoutSeconds":5}` | Liveness probe on `/api/status`. |
 | migrations.activeDeadlineSeconds | int | `600` | Maximum runtime of the Job in seconds. |
 | migrations.backoffLimit | int | `3` | Retries of the Job before the install/upgrade fails. |
-| migrations.enabled | bool | `true` |  |
+| migrations.enabled | bool | `true` | Set up the database (`npm run cli db seed -- --swe`, skipped if it's already set up) and deploy database alterations (`npm run alteration deploy latest`) in a Job before every install and upgrade (Helm hook). Logto refuses to start until the alterations for its version are deployed. If false, you run these commands yourself. |
 | migrations.resources | object | `{}` | Resources for the Job. |
 | nameOverride | string | `""` | Override the chart name in resource names. |
 | nodeSelector | object | `{}` | Node selector. |
