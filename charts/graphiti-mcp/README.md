@@ -1,12 +1,12 @@
 # Graphiti MCP server Helm chart: Zep's Graphiti knowledge graph memory for AI agents on Kubernetes
 
-![Version: 0.1.2](https://img.shields.io/badge/Version-0.1.2-informational?style=flat-square) ![AppVersion: 1.1.5](https://img.shields.io/badge/AppVersion-1.1.5-informational?style=flat-square)
+![Version: 0.1.3](https://img.shields.io/badge/Version-0.1.3-informational?style=flat-square) ![AppVersion: 2.0.0](https://img.shields.io/badge/AppVersion-2.0.0-informational?style=flat-square)
 
 [![Running Graphiti in production? Email an engineer](https://img.shields.io/badge/Running_Graphiti_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](https://upstreamyard.com/)
 
 **Questions about this chart?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Graphiti%20Helm%20chart%3A%20)**
 
-Helm chart for the **[Graphiti](https://github.com/getzep/graphiti) MCP server**, Zep's open-source **temporal knowledge graph memory for AI agents**. Agents in Claude Code, Claude Desktop, Cursor or any other **Model Context Protocol (MCP)** client store conversations and facts as episodes and search them later as entities and relationships (GraphRAG, long-term agent memory). The chart runs the server over **streamable HTTP** on Zep's **official image** `zepai/knowledge-graph-mcp` (1.1.5), with **FalkorDB or Neo4j** as the graph database and **OpenAI, Azure OpenAI, Anthropic, Gemini, Groq or any OpenAI-compatible LLM** (vLLM, Ollama, LiteLLM). API keys and passwords live in Secrets, the server runs as non-root on a read-only filesystem, a **NetworkPolicy** limits who can reach it, **Ingress or Gateway API** expose it, upgrades keep queued episodes, and `helm test` checks the MCP session and the database.
+Helm chart for the **[Graphiti](https://github.com/getzep/graphiti) MCP server**, Zep's open-source **temporal knowledge graph memory for AI agents**. Agents in Claude Code, Claude Desktop, Cursor or any other **Model Context Protocol (MCP)** client store conversations and facts as episodes and search them later as entities and relationships (GraphRAG, long-term agent memory). The chart runs the server over **streamable HTTP** on Zep's **official image** `zepai/knowledge-graph-mcp` (2.0.0), with **FalkorDB or Neo4j** as the graph database and **OpenAI, Azure OpenAI, Anthropic, Gemini, Groq or any OpenAI-compatible LLM** (vLLM, Ollama, LiteLLM). API keys and passwords live in Secrets, the server runs as non-root on a read-only filesystem, a **NetworkPolicy** limits who can reach it, **Ingress or Gateway API** expose it, upgrades keep queued episodes, and `helm test` checks the MCP session and the database.
 
 > Community chart by **upstreamyard**, not an official Graphiti chart. Graphiti is licensed under Apache-2.0.
 
@@ -54,7 +54,7 @@ The OCI copy on GHCR is signed with cosign instead (see the [repository README](
 
 | | This chart | Older community Graphiti MCP chart |
 |---|---|---|
-| Graphiti MCP server | 1.1.5, updated with every release | 0.2.1 (July 2025, before the 1.0 server) |
+| Graphiti MCP server | 2.0.0, updated with every release | 0.2.1 (July 2025, before the 1.0 server) |
 | Graph database | FalkorDB or Neo4j, checked at install | Neo4j variables only |
 | Configuration | the server's full `config.yaml` from values: providers, models, entity and edge types | environment variables |
 | Credentials | API keys and passwords in Secrets, or your own Secrets (`existingSecret`) | plain values, or a Secret you add yourself |
